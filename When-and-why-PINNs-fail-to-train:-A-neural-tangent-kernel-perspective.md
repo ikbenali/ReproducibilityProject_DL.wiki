@@ -70,11 +70,11 @@ $L[u](t)$ evolve during training by gradient descent, which is expressed as:
                                                  
 * PINN + NTK theory, very short and brief. Just put main equations and figures and that's it
 
-$\begin{bmatrix}
+\begin{bmatrix}
  1&2 \\
-a&b
+ a&b
 
-\end{bmatrix}$
+\end{bmatrix}
 
 
 ## Reproducibility goals
