@@ -18,8 +18,8 @@ or otherwised attributed to the paper itself.
  <i> Figure 1: PINN architecture </i>
 </p>  
 
-A PINN, shown in Figure 1 , learns to approximate the solution u(x) by a (deep) Neural Network (NN)
-N (x, t, θ) with parameters θ, which is a collection of all parameters in the network, for a non-linear
+A PINN, shown in Figure 1, learns to approximate the solution $u(x)$ by a (deep) Neural Network (NN)
+$N(x, t, θ)$ with parameters $θ$, which is a collection of all parameters in the network, for a non-linear
 Partial Differential Equation (PDE) with the following general form:
 
 <p align="center"> $L[u](x, t) = f(x, t), ∀x ∈ Ω$ </p> 
