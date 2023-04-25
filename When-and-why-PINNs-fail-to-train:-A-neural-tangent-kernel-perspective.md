@@ -63,7 +63,7 @@ to the parameters $θ(t)$ at (training) time t.
 
 $L_{U}$
 Following the expression of the NTK and the general form of PINN, the authors of the paper have applied NTK theory to PINN. Defining the data points ```math 
-\{x_{b}^{i}, g(x_{b}^{i})\}_{i=1}^{N_{b}} 
+L_{r} 
 ``` 
 and 
 
