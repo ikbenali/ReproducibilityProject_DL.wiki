@@ -69,9 +69,11 @@ $L[u](t)$ evolve during training by gradient descent, which is expressed as:
 \frac{dL[u](x_{b},\theta(t))}{dt} = -$  </p>
                                                  
 * PINN + NTK theory, very short and brief. Just put main equations and figures and that's it
-$\bmatrix(1,2,3,4)$
 
-
+$\begin{bmatrix}
+    \mathbf{K_{uu}(t)} & \mathbf{K_{ur}(t)} \\
+    \mathbf{K_{ru}(t)} & \mathbf{K_{rr}(t)} 
+\end{bmatrix}}_{\mathbf{K(t)}}$
 
 
 ## Reproducibility goals
