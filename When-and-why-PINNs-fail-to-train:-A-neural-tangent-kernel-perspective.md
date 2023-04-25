@@ -1,10 +1,24 @@
 # CS4240: Reproducibility project - When and why PINNs fail to train: A neural tangent kernel perspective
 
 ## Introduction
+Physics-informed Neural Network (PINN) concerns the application of neural networks that are trained
+to solve partial differential equations as a supervised learning task and respecting the law of physics
+defined by the PDE and its conditions. Much application and research has been done with empirical
+success, but not much research has been done to investigate of how these constrained neural networks
+behave during training and why such models sometimes fail to train at all. The paper chosen for
+the reproducibility project investigates the reason as to why Physics informed neural network have a
+difficulty to train through the lens of Neural Tangent Kernel (NTK) theory. In this reproducibility plan
+reference to this paper will be made as the authors of this paper. All information found is referenced
+or otherwised attributed to the paper itself.
 
 ## Background Theory/Understanding
 
 * PINN + NTK theory, very short and brief. Just put main equations and figures and that's it
+
+
+
+
+
 
 ## Reproducibility goals
 Brief bullet points of what we'll reproduce
