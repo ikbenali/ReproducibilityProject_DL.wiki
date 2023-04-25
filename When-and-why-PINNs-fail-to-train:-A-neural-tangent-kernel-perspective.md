@@ -33,6 +33,8 @@ The training of the network **_N(x, t, θ)_**, is a supervised learning process 
 parameters **_θ_** with respect to the the physical laws of the PDE. These physical laws are incorporated
 as a composite loss function as shown by:
 <p align="center" <i><b>L(θ) = Lr(θ) + Lb(θ)</b></i></p>
+Where **_Lr_** denotes the loss of PDE residual, **_Lr_** denotes the loss of w.r.t. to the boundary
+condition.
 
                                                  
 * PINN + NTK theory, very short and brief. Just put main equations and figures and that's it
