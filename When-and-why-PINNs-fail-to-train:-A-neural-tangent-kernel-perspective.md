@@ -15,7 +15,7 @@ or otherwised attributed to the paper itself.
 
 ![Figure 1: PINN architecture](https://user-images.githubusercontent.com/49863088/234296670-148c0f39-8877-471a-a701-5faf95cbc138.png)
 <p align="center">
- Figure
+ _Figure 1: PINN architecture_
 </p>  
 
                                                  
