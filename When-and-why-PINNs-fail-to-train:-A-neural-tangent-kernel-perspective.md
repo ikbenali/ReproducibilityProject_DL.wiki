@@ -12,8 +12,8 @@ reference to this paper will be made as the authors of this paper. All informati
 or otherwised attributed to the paper itself.
 
 ## Background Theory/Understanding
-![image](https://user-images.githubusercontent.com/49863088/234296670-148c0f39-8877-471a-a701-5faf95cbc138.png)
-_Figure 1: PINN architecture_
+![Figure 1: PINN architecture](https://user-images.githubusercontent.com/49863088/234296670-148c0f39-8877-471a-a701-5faf95cbc138.png)
+
 
 * PINN + NTK theory, very short and brief. Just put main equations and figures and that's it
 
