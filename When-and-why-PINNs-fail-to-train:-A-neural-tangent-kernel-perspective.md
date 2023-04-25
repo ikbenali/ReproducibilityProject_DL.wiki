@@ -18,6 +18,10 @@ or otherwised attributed to the paper itself.
  <i> Figure 1: PINN architecture </i>
 </p>  
 
+A PINN, shown in Figure 1 , learns to approximate the solution u(x) by a (deep) Neural Network (NN)
+N (x, t, θ) with parameters θ, which is a collection of all parameters in the network, for a non-linear
+Partial Differential Equation (PDE) with the following general form:
+
                                                  
 * PINN + NTK theory, very short and brief. Just put main equations and figures and that's it
 
