@@ -59,7 +59,7 @@ to the parameters θ(t) at (training) time t.
 
 **_ALA_**
 
-<p align="center"> K_{t}(x,x') = $\left\langle \frac{\partial \mathcal{F}(x,\theta(t))}{\partial \theta}, \frac{\partial \mathcal{F}(x,\theta(t))}{\partial \theta} \right\rangle$ </p>
+<p align="center"> $K_{t}(x,x') = \left\langle \frac{\partial \mathcal{F}(x,\theta(t))}{\partial \theta}, \frac{\partial \mathcal{F}(x,\theta(t))}{\partial \theta} \right\rangle$ </p>
                                                  
 * PINN + NTK theory, very short and brief. Just put main equations and figures and that's it
 
