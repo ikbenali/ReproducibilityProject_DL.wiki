@@ -76,10 +76,6 @@ $L[u](t)$ evolve during training by gradient descent, which is expressed as:
     \mathbf{K_{uu}(t)} & \mathbf{K_{ur}(t)} \\
     \mathbf{K_{ru}(t)} & \mathbf{K_{rr}(t)} 
 \end{bmatrix}}_{\mathbf{K(t)}}
-\begin{bmatrix}
-    \hat{u}(\mathbf{x_{b}, \theta(t)})    - g(\mathbf{x_{b}}) \\
-    L[\hat{u}](\mathbf{x_{r}, \theta(t)}) - f(\mathbf{x_{r}})
-\end{bmatrix}
 ```
                                                  
 * PINN + NTK theory, very short and brief. Just put main equations and figures and that's it
