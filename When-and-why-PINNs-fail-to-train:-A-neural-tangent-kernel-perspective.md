@@ -35,7 +35,7 @@ as a composite loss function as shown by:
 
 <p align="center"> <i><b>L(θ) = Lr(θ) + Lb(θ)</b></i></p>
 
-Where **_Lr_** denotes the loss of PDE residual, **_Lr_** denotes the loss of w.r.t. to the boundary
+Where **_Lr_** denotes the loss of PDE residual and **_Lr_** denotes the loss w.r.t. to the boundary
 condition.
 
                                                  
