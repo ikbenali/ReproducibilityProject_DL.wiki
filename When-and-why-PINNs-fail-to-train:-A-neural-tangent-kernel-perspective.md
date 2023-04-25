@@ -68,7 +68,9 @@ $L[u](t)$ evolve during training by gradient descent, which is expressed as:
 
 
 ```math
-\sqrt{3}
+\begin{bmatrix}
+ 
+\end{bmatrix}
 ```
                                                  
 * PINN + NTK theory, very short and brief. Just put main equations and figures and that's it
