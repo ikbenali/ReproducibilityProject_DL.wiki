@@ -60,6 +60,13 @@ to the parameters $θ(t)$ at (training) time t.
 **_ALA_**
 
 <p align="center"> $K_{t}(x,x') = \left\langle \frac{\partial \mathcal{F}(x,\theta(t))}{\partial \theta}, \frac{\partial \mathcal{F}(x,\theta(t))}{\partial \theta} \right\rangle$ </p>
+
+Following the expression of the NTK and the general form of PINN, the authors of the paper have applied NTK theory to PINN. Defining the data points $\{x_{b}^{i}, g(x_{b}^{i})\}_{i=1}^{N_{b}}$
+and $L[u](t)= L[u](x_{r}, \theta(t)) = \{L[u](x_{r}^{i},\theta(t))\}_{i=1}^{N_{r}}$. It can then be defined on how the solution $u(t)$ and
+$L[u](t)$ evolve during training by gradient descent, which is expressed as:
+
+<p align="center"> $\frac{du(x_{b},\theta(t))}{dt} \\
+\frac{dL[u](x_{b},\theta(t))}{dt} = -$  </p>
                                                  
 * PINN + NTK theory, very short and brief. Just put main equations and figures and that's it
 
