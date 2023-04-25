@@ -33,7 +33,7 @@ The training of the network **_N(x, t, θ)_**, is a supervised learning process 
 parameters **_θ_** with respect to the the physical laws of the PDE. These physical laws are incorporated
 as a composite loss function as shown by:
 
-<p align="center"> <i><b>L(θ) = Lr(θ) + Lb(θ)</b></i></p>
+<p align="center"> %L(θ) = L_{r}(θ) + L_{b}(θ)$ </p>
 
 Where **_Lr_** denotes the loss of PDE residual and **_Lr_** denotes the loss w.r.t. to the boundary
 condition.
