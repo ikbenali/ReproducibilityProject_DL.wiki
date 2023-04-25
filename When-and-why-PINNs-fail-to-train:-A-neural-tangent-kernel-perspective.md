@@ -25,28 +25,28 @@ Partial Differential Equation (PDE) with the following general form:
 <p align="center"> $L[u](x, t) = f(x, t), ∀x ∈ Ω$ </p> 
 <p align="center"> $u(x, t) = g(x, t), t ∈ [0, T], x ∈ ∂Ω$ </p> 
 
-Where **_L_** is a differential operator and **_u(x)_** is the unknown solution with **_x = (x1, x2, ..., xd)_** in bounded
-domain **_Ω_**. For time-dependent problems, time **_t_** is considered as an additional coordinate **_x_** and **_Ω_**
-denotes the spatio-temporal domain. The functions **_f(x, t)_**, **_g(x, t)_** define the source/forcing function,
+Where $L$ is a differential operator and $u(x)$ is the unknown solution with $x = (x1, x2, ..., xd)$ in bounded
+domain $Ω$. For time-dependent problems, time $t$ is considered as an additional coordinate $x$ and $Ω$
+denotes the spatio-temporal domain. The functions $f(x, t)$, $g(x, t)$ define the source/forcing function,
 boundary condition of the PDE respectively.
-The training of the network **_N(x, t, θ)_**, is a supervised learning process through an adaption of its
-parameters **_θ_** with respect to the the physical laws of the PDE. These physical laws are incorporated
+The training of the network $N(x, t, θ)$, is a supervised learning process through an adaption of its
+parameters $θ$ with respect to the the physical laws of the PDE. These physical laws are incorporated
 as a composite loss function as shown by:
 
 <p align="center"> $L(θ) = L_{r}(θ) + L_{b}(θ)$ </p>
 
-Where **_Lr_** denotes the loss of PDE residual and **_Lr_** denotes the loss w.r.t. to the boundary
+Where $L_{r}$ denotes the loss of PDE residual and L_{r} denotes the loss w.r.t. to the boundary
 condition.
 
 ///////////////////////////////////////////////////NTK
 
 The Neural Tangent Kernel (NTK) Theory has been presented in the original work [2], whereby a
 fully conected neural network was studied in the infinite-width limit, where the neurons of a network’s
-hidden layer(s) are infinitely wide, as a network function F(x, θ), that maps an input vector x to an
+hidden layer(s) are infinitely wide, as a network function $F(x, θ)$, that maps an input vector $x$ to an
 3
-output vector y = F(x, θ) with θ being a parameter vector of the NN. At initialization a NN will
+output vector $y = F(x, θ)$ with $θ$ being a parameter vector of the NN. At initialization a NN will
 converge to a Gaussian Process in the infinite-width limit as shown in Figure 2. During training it has
-been shown that the dynamics or evolution of F(x, θ) can be described as a kernel, which is random
+been shown that the dynamics or evolution of $F(x, θ)$ can be described as a kernel, which is random
 at initialization and varies during training, but in the infinite-width limit it converges to an explicit
 limiting kernel, the Neural Tangent Kernel, staying constant during training. This made it possible
 to study the training of a NN through a function space instead of the parameters space. Whereby for
@@ -55,7 +55,7 @@ and for the latter one would study convergence of the training through a complex
 function.
 
 The formulation of the NTK concerns the inner product of the network function gradient with respect
-to the parameters θ(t) at (training) time t.
+to the parameters $θ(t)$ at (training) time t.
 
 **_ALA_**
 
