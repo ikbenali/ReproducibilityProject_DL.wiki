@@ -64,12 +64,15 @@ to the parameters $θ(t)$ at (training) time t.
 $L_{U}$
 Following the expression of the NTK and the general form of PINN, the authors of the paper have applied NTK theory to PINN. Defining the data points 
 
-${x_{b}^{i}, g(x_{b}^{i})}_{i=1}^{N_{b}}$
+$${x_{b}^{i}, g(x_{b}^{i})}_{i=1}^{N_{b}}
+
+
+$$
 
 and 
 
 ```math 
-L[u](t)= L[u](x_{r}, \theta(t)) = \{L[u](x_{r}^{i},\theta(t))\}_{i=1}^{N_{r}} 
+L[u](t) = L[u](x_{r}, \theta(t)) = \{L[u](x_{r}^{i},\theta(t))\}_{i=1}^{N_{r}} 
 ```
 
 It can then be defined on how the solution $u(t)$ and
