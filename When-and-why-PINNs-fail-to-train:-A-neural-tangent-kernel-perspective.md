@@ -35,7 +35,7 @@ as a composite loss function as shown by:
 
 <p align="center"> $L(θ) = L_{r}(θ) + L_{b}(θ)$ </p>
 
-Where $L_{r}$ denotes the loss of PDE residual and L_{r} denotes the loss w.r.t. to the boundary
+Where $L_{r}$ denotes the loss of PDE residual and $L_{b}$ denotes the loss w.r.t. to the boundary
 condition.
 
 ///////////////////////////////////////////////////NTK
