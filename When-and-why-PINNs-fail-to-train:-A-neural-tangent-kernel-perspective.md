@@ -57,11 +57,7 @@ function.
 The formulation of the NTK concerns the inner product of the network function gradient with respect
 to the parameters θ(t) at (training) time t.
 
-\begin{equation}\label{eq:NTK_formulation}
- K_{t}(x,x') = \left\langle
- \frac{\partial \mathcal{F}(x,\theta(t))}{\partial \theta}, \frac{\partial \mathcal{F}(x,\theta(t))}{\partial \theta} \right\rangle
-\end{equation}
-
+K_{t}(x,x') = $\left\langle\frac{\partial \mathcal{F}(x,\theta(t))}{\partial \theta}, \frac{\partial \mathcal{F}(x,\theta(t))}{\partial \theta} \right\rangle
                                                  
 * PINN + NTK theory, very short and brief. Just put main equations and figures and that's it
 
