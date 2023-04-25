@@ -22,9 +22,13 @@ A PINN, shown in Figure 1 , learns to approximate the solution u(x) by a (deep) 
 N (x, t, θ) with parameters θ, which is a collection of all parameters in the network, for a non-linear
 Partial Differential Equation (PDE) with the following general form:
 
-  <p align="center"><i><b>L[u](x, t) = f (x, t), ∀x ∈ Ω</b></i></p>
- <p align="center"><i><b>u(x, t) = g(x, t), t ∈ [0, T ], x ∈ ∂Ω</b></i></p>
+<p align="center"><i><b>L[u](x, t) = f (x, t), ∀x ∈ Ω</b></i></p>
+<p align="center"><i><b>u(x, t) = g(x, t), t ∈ [0, T ], x ∈ ∂Ω</b></i></p>
 
+Where **_L_** is a differential operator and **_u(x)_** is the unknown solution with **_x = (x1, x2, ..., xd)_** in bounded
+domain **_Ω_**. For time-dependent problems, time **_t_** is considered as an additional coordinate **_x_** and **_Ω_**
+denotes the spatio-temporal domain. The functions **_f(x, t)_**, **_g(x, t)_** define the source/forcing function,
+boundary condition of the PDE respectively.
 
                                                  
 * PINN + NTK theory, very short and brief. Just put main equations and figures and that's it
