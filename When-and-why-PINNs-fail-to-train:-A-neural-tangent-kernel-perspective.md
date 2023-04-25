@@ -66,6 +66,7 @@ Following the expression of the NTK and the general form of PINN, the authors of
 \{x_{b}^{i}, g(x_{b}^{i})\}_{i=1}^{N_{b}} 
 ``` 
 and 
+
 ```math 
 L[u](t)= L[u](x_{r}, \theta(t)) = \{L[u](x_{r}^{i},\theta(t))\}_{i=1}^{N_{r}} 
 ```
