@@ -38,6 +38,24 @@ as a composite loss function as shown by:
 Where **_Lr_** denotes the loss of PDE residual and **_Lr_** denotes the loss w.r.t. to the boundary
 condition.
 
+///////NTK
+
+The Neural Tangent Kernel (NTK) Theory has been presented in the original work [2], whereby a
+fully conected neural network was studied in the infinite-width limit, where the neurons of a network’s
+hidden layer(s) are infinitely wide, as a network function F(x, θ), that maps an input vector x to an
+3
+output vector y = F(x, θ) with θ being a parameter vector of the NN. At initialization a NN will
+converge to a Gaussian Process in the infinite-width limit as shown in Figure 2. During training it has
+been shown that the dynamics or evolution of F(x, θ) can be described as a kernel, which is random
+at initialization and varies during training, but in the infinite-width limit it converges to an explicit
+limiting kernel, the Neural Tangent Kernel, staying constant during training. This made it possible
+to study the training of a NN through a function space instead of the parameters space. Whereby for
+NTK one could gain insight and observe the training of a NN to the positive-definiteness of the NTK
+and for the latter one would study convergence of the training through a complex non-convex cost
+function.
+
+
+
                                                  
 * PINN + NTK theory, very short and brief. Just put main equations and figures and that's it
 
