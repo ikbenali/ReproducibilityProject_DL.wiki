@@ -69,7 +69,8 @@ $L[u](t)$ evolve during training by gradient descent, which is expressed as:
 
 ```math
 \begin{bmatrix}
- 
+\frac{du(x_{b},\theta(t))}{dt} \\
+\frac{dL[u](x_{b},\theta(t))}{dt}
 \end{bmatrix}
 ```
                                                  
