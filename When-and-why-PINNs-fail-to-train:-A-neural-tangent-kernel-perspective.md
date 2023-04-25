@@ -29,6 +29,10 @@ Where **_L_** is a differential operator and **_u(x)_** is the unknown solution 
 domain **_Ω_**. For time-dependent problems, time **_t_** is considered as an additional coordinate **_x_** and **_Ω_**
 denotes the spatio-temporal domain. The functions **_f(x, t)_**, **_g(x, t)_** define the source/forcing function,
 boundary condition of the PDE respectively.
+The training of the network **_N(x, t, θ)_**, is a supervised learning process through an adaption of its
+parameters **_θ_** with respect to the the physical laws of the PDE. These physical laws are incorporated
+as a composite loss function as shown by:
+<p align="center" <i><b>L(θ) = Lr(θ) + Lb(θ)</b></i></p>
 
                                                  
 * PINN + NTK theory, very short and brief. Just put main equations and figures and that's it
