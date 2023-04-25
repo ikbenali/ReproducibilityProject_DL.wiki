@@ -22,8 +22,8 @@ A PINN, shown in Figure 1 , learns to approximate the solution u(x) by a (deep) 
 N (x, t, θ) with parameters θ, which is a collection of all parameters in the network, for a non-linear
 Partial Differential Equation (PDE) with the following general form:
 
-<p align="center"> <i><b>L[u](x, t) = f (x, t), ∀x ∈ Ω</b></i> </p> 
-<p align="center"><i><b>u(x, t) = g(x, t), t ∈ [0, T ], x ∈ ∂Ω</b></i> <p align = "right"> (1b)</p> </p> 
+<p align="center"> <i> <b> L[u](x, t) = f (x, t), ∀x ∈ Ω </b> </i> </p> 
+<p align="center"> <i> <b> u(x, t) = g(x, t), t ∈ [0, T ], x ∈ ∂Ω </b> </i> </p> 
 
 Where **_L_** is a differential operator and **_u(x)_** is the unknown solution with **_x = (x1, x2, ..., xd)_** in bounded
 domain **_Ω_**. For time-dependent problems, time **_t_** is considered as an additional coordinate **_x_** and **_Ω_**
@@ -32,7 +32,9 @@ boundary condition of the PDE respectively.
 The training of the network **_N(x, t, θ)_**, is a supervised learning process through an adaption of its
 parameters **_θ_** with respect to the the physical laws of the PDE. These physical laws are incorporated
 as a composite loss function as shown by:
+
 <p align="center"> <i><b>L(θ) = Lr(θ) + Lb(θ)</b></i></p>
+
 Where **_Lr_** denotes the loss of PDE residual, **_Lr_** denotes the loss of w.r.t. to the boundary
 condition.
 
