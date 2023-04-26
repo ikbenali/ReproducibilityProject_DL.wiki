@@ -121,6 +121,18 @@ Our main goal for this project was to implement the Physics Informed Neural Netw
 ### Replication goals
 * Need to reproduce fig 1 and fig 2 of the paper
 * What do these results mean
+The reproducibility project of the paper concerns to reproduce the results given in the Figure 1 and 2
+of the paper, as shown below.
+
+![image](https://user-images.githubusercontent.com/49863088/234566529-607dde17-3095-4c3a-a7f7-51a09d1747d3.png)
+<p align="center"> 
+    <i> Figure 2: Item reproduction 1
+</p>
+
+![image](https://user-images.githubusercontent.com/49863088/234567009-54e66a25-1936-4c04-bb96-42b729bf71bf.png)
+<p align="center"> 
+    <i> Figure 3: Item reproduction 2
+</p>
 
 ### Experimentation
 
