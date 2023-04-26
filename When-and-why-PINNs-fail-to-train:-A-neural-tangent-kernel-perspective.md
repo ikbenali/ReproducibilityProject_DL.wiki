@@ -138,7 +138,7 @@ Figure 3 shows the eigenvalues of and $K$, $K_{uu}$ and $K_{rr}$ over the indice
 for the 1D Poisson Equation from 1.2.1 $u(x) = sin(aπx)$. The width used is 100.
 The NTK formulation was defined in 11. As K is defined as the inner product of the network
 function gradient with respect to the parameters $θ$, the submatrices $K_{uu}$ and $K_{rr}$ are defined as the
-inner products of the predicted solution gradient (for $K_uu$) and the PDE-loss gradient (for $K_rr$) w.r.t
+inner products of the predicted solution gradient (for $K_{uu}$) and the PDE-loss gradient (for $K_{rr}$) w.r.t
 $θ$.
 
 ### Experimentation
