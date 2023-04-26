@@ -130,6 +130,7 @@ The NTK formulation was defined earlier. As K is defined as the inner product of
 function gradient with respect to the parameters $θ$, the submatrices $K_{uu}$ and $K_{rr}$ are defined as the
 inner products of the predicted solution gradient (for $K_{uu}$) and the PDE-loss gradient (for $K_{rr}$) w.r.t
 $θ$.
+
 The eigenvalues thus provide great insight into the NTK’s and its submatrices sensitivity w.r.t the
 change in the parameters. A low eigenvalue for $K$ indicates a low change or response in the network
 to changing parameters. Looking at the figures, can be seen that the eigenvalues for $K_{uu}$ are much
