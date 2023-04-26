@@ -115,32 +115,12 @@ matrices can expressed as following:
                                                  
 * PINN + NTK theory, very short and brief. Just put main equations and figures and that's it
 
-
-
 ## Reproducibility goals
-Brief bullet points of what we'll reproduce
+Our main goal for this project was to implement the Physics Informed Neural Network (PINN), test it using the Poisson equation and analyze the PINN's characteristics by implementing and using the NTK. 
 
 ### Replication goals
 * Need to reproduce fig 1 and fig 2 of the paper
 * What do these results mean
-
-The reproducibility project of the paper concerns to reproduce the results given in the Figure 1 and 2
-of the paper, as shown below.
-
-![image](https://user-images.githubusercontent.com/49863088/234564871-dd1bc94f-7fa7-45c1-9c02-1414ab47ef65.png)
-<p align="center">
- <i> Figure 2: Item reproduction 1 </i>
-</p>
-
-![image](https://user-images.githubusercontent.com/49863088/234565062-de10d687-a6e3-4a7d-80c0-f33dc90164ee.png)
-<p align="center">
- <i> Figure 3: Item reproduction 2 </i>
-</p>
-
-
-
-
-
 
 ### Experimentation
 
