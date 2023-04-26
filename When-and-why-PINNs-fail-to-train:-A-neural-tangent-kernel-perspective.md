@@ -125,26 +125,27 @@ Our main goal for this project was to implement the Physics Informed Neural Netw
 
 The reproducibility project of the paper concerns to reproduce the results given in the Figure 1 and 2
 of the paper.
-In Figure 1 of the paper the eigenvalues of and $K$, $K_{uu}$ and $K_{rr}$ are plotted over the indices at initialization ($n = 0$)
-for the 1D Poisson Equation $u(x) = sin(aπx)$. A $width = 100$ is used.
-The NTK formulation was defined earlier. As $K$ is defined as the inner product of the network
-function gradient with respect to the parameters $θ$, the submatrices $K_{uu}$ and $K_{rr}$ are defined as the
+In Figure 1 of the paper the eigenvalues of and $K$, $K_{uu}$ and $K_{rr}$ are plotted at initialization ($n = 0$) over the indices 
+for the 1D Poisson Equation $u(x) = sin(aπx)$ with a $width = 100$ used.
+The NTK $K$ is defined as the inner product of the network
+function gradient with respect to the parameters $θ$, and the submatrices $K_{uu}$ and $K_{rr}$ are defined as the
 inner products of the predicted solution gradient (for $K_{uu}$) and the PDE-loss gradient (for $K_{rr}$) w.r.t
 $θ$.
 
-The eigenvalues thus provide great insight into the NTK’s and its submatrices sensitivity w.r.t the
+The eigenvalues provide great insight into the NTK’s and its submatrices sensitivity w.r.t the
 change in the parameters. A low eigenvalue for $K$ indicates a low change or response in the network
-to changing parameters. From the figures, can be seen that the eigenvalues for $K_{uu}$ are much
+to changing parameters. The figures, show that the eigenvalues for $K_{uu}$ are much
 smaller than the eigenvalues for $K_{rr}$. This shows a discrepancy between the two which the authors
 suspect to be one of the fundamental reasons for PINNs to often fail.
 
-In Figure 2 of the paper, for verifying the convergence the authors use a network with one hidden layer. The batch sizes, $N_r$ and $N_b$ are set to 100. The network approximates the solution for the "toy problem" with frequency amplitude $a = 1$. Thus the solution used is $u(x) = \sin(\pi x)$. This network is trained over 10 000 iterations with a small learning rate of $10^{-5}$ using layer widths of $10$, $100$ and $500$. The results are then plotted in three different windows. Window (a) shows the relative change of parameters, (b) 
+In Figure 2 of the paper, the researchers use a network with one hidden layer. The batch sizes, $N_r$ and $N_b$ are set to 100. The network approximates the solution for the equation with frequency amplitude $a = 1$. Thus the solution used is $u(x) = \sin(\pi x)$. This network is trained over 10 000 iterations with a small learning rate of $10^{-5}$ using layer widths of $10$, $100$ and $500$. The results are then plotted in three different windows. Window (a) shows the relative change of parameters, (b) 
 the relative change of the NTK over the iterations for the three different layer widths. Window (c) shows the eigenvalue of the NTK for the width 500 at initialization $(n = 0)$ and at the end of training $(n = 10 000)$.  
 
 Based on the results from Figure 2, the relative changes in the parameters and the NTK clearly converges
 to zero as the width increases. Also, the eigenvalue of the NTK stays almost exactly the
 same through the iterations, which is consistent with the NTK theory stating that at the
 infinite-width limit, the NTK converges to a limiting kernel which is constant throughout the training.
+
 
 ### Experimentation
 
