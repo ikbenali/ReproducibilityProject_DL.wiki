@@ -147,25 +147,25 @@ For verifying the convergence, the authors use a network with one hidden layer. 
 
 ### Implementation
 
-\begin{enumerate}[noitemsep]
-    \item Randomly generate $N$ samples of input $x$ of the boundary $x \in \Omega$
-    \item Pass the samples through the PINN $\mathcal{N}(x,\theta)$ with initially random weights and biases to compute predicted solution $\hat{u}$
-    \item Use Pytorch Autograd to derive the necessary differential terms (e.g. $u_{x} = \frac{\partial \hat{u}}{\partial x}, u_{xx} = \frac{\partial^{2}\hat{u}}{\partial^{2}x}$) with $\hat{u}$
-    \item Compute the loss using the composite loss function (Equation \ref{eq:pde_loss})
-    \item Calculate the gradient of the loss with respect to the parameters
-    \item Update the parameter $\theta$ using gradient descent.
-\end{enumerate}
 
-\begin{enumerate}[noitemsep]
-    \item Randomly generate $N$ samples of input $x$ of the boundary $x \in \Omega$
-    \item Pass the samples through the PINN $\mathcal{N}(x,\theta)$ with initially random weights and biases to compute predicted solution $\hat{u}$
-    \item Use Pytorch Autograd to derive the necessary differential terms (e.g. $u_{x} = \frac{\partial \hat{u}}{\partial x}, u_{xx} = \frac{\partial^{2}\hat{u}}{\partial^{2}x}$) with $\hat{u}$
-    \item Compute the loss using the composite loss function (Equation \ref{eq:pde_loss})
-    \item Calculate the gradient of the loss with respect to the parameters \textit{for each loss term}
-    \item \textbf{NTK:} Compute the NTK matrix using the gradient terms of the respective loss term.
-    \item \textbf{NTK adaptive weight:} At each or every Nth interval one can compute the eigenvalues of the submatrices $\mathbf{K_{uu}, K_{rr}}$ and use them for the update step
-    \item Update the parameter $\theta$ using gradient descent.
-\end{enumerate}
+1. Randomly generate $N$ samples of input $x$ of the boundary $x \in \Omega$
+2. Pass the samples through the PINN $\mathcal{N}(x,\theta)$ with initially random weights and biases to compute predicted solution $\hat{u}$
+3. Use Pytorch Autograd to derive the necessary differential terms (e.g. $u_{x} = \frac{\partial \hat{u}}{\partial x}, u_{xx} = \frac{\partial^{2}\hat{u}}{\partial^{2}x}$) with $\hat{u}$
+4. Compute the loss using the composite loss function (Equation \ref{eq:pde_loss})
+5. Calculate the gradient of the loss with respect to the parameters
+6. Update the parameter $\theta$ using gradient descent.
+
+
+
+1. Randomly generate $N$ samples of input $x$ of the boundary $x \in \Omega$
+2. Pass the samples through the PINN $\mathcal{N}(x,\theta)$ with initially random weights and biases to compute predicted solution $\hat{u}$
+3. Use Pytorch Autograd to derive the necessary differential terms (e.g. $u_{x} = \frac{\partial \hat{u}}{\partial x}, u_{xx} = \frac{\partial^{2}\hat{u}}{\partial^{2}x}$) with $\hat{u}$
+4. Compute the loss using the composite loss function (Equation \ref{eq:pde_loss})
+5. Calculate the gradient of the loss with respect to the parameters \textit{for each loss term}
+6. \textbf{NTK:} Compute the NTK matrix using the gradient terms of the respective loss term.
+7. \textbf{NTK adaptive weight:} At each or every Nth interval one can compute the eigenvalues of the submatrices $\mathbf{K_{uu}, K_{rr}}$ and use them for the update step
+8. Update the parameter $\theta$ using gradient descent.
+
 
 * Two seperate codes, to cross-refernce results
 * 1 Person who verifies code and reads theory
