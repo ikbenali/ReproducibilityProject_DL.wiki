@@ -137,8 +137,8 @@ to changing parameters. The figures, show that the eigenvalues for $K_{uu}$ are 
 smaller than the eigenvalues for $K_{rr}$. This shows a discrepancy between the two which the authors
 suspect to be one of the fundamental reasons for PINNs to often fail.
 
-In Figure 2 of the paper, the researchers use a network with one hidden layer. The batch sizes, $N_r$ and $N_b$ are set to 100. The network approximates the solution for the equation with frequency amplitude $a = 1$. Thus the solution used is $u(x) = \sin(\pi x)$. This network is trained over 10 000 iterations with a small learning rate of $10^{-5}$ using layer widths of $10$, $100$ and $500$. The results are then plotted in three different windows. Window (a) shows the relative change of parameters, (b) 
-the relative change of the NTK over the iterations for the three different layer widths. Window (c) shows the eigenvalue of the NTK for the width 500 at initialization $(n = 0)$ and at the end of training $(n = 10 000)$.  
+In Figure 2 of the paper, the researchers use a network with one hidden layer. The batch sizes, $N_r$ and $N_b$ are set to 100. The network approximates the solution for the solution $u(x) = \sin(\pi x)$. The network is trained over 10 000 iterations with a learning rate of $10^{-5}$ using layer widths of $10$, $100$ and $500$. The results for the relative change of parameters (a),
+the relative change of the NTK over the iterations for the three different layer widths (b) and the eigenvalue of the NTK at initialization for $width = 500$ at initialization $(n = 0)$ and at the end of training $(n = 10 000)$ (c) are plotted.  
 Based on the results from Figure 2, the relative changes in the parameters and the NTK clearly converges
 to zero as the width increases. Also, the eigenvalue of the NTK stays almost exactly the
 same through the iterations, which is consistent with the NTK theory stating that at the
