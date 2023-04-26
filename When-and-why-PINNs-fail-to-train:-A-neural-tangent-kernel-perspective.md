@@ -1,15 +1,22 @@
-# CS4240: Reproducibility project - When and why PINNs fail to train: A neural tangent kernel perspective
+# When and why PINNs fail to train: A neural tangent kernel perspective
+
+This wiki concerns the report of the reproducibility project of the paper for the course CS4240: Deep Learning.
+By:
+* Patrik Ahola - 5851769
+* Ali Ul Haq - 4621271
+* Ryan Moesman - 4233212
+
+The chosen paper for this project is: *When and why PINNs fail to train: A neural tangent kernel perspective* by authors[Sifan Wang, Xinling Yu, Paris Perdikaris]:  https://arxiv.org/abs/2007.14527 . Whereby figure 1 and figure 2 are the main results that need to reproduced. The implementation of the result presented in this report have been done using the Pytorch framework.
+
 
 ## Introduction
 Physics-informed Neural Network (PINN) concerns the application of neural networks that are trained
 to solve partial differential equations as a supervised learning task and respecting the law of physics
-defined by the PDE and its conditions. Much application and research has been done with empirical
+defined by the PDE and its conditions [1]. Much application and research has been done with empirical
 success, but not much research has been done to investigate of how these constrained neural networks
-behave during training and why such models sometimes fail to train at all. The paper chosen for
-the reproducibility project investigates the reason as to why Physics informed neural network have a
-difficulty to train through the lens of Neural Tangent Kernel (NTK) theory. In this reproducibility plan
-reference to this paper will be made as the authors of this paper. All information found is referenced
-or otherwised attributed to the paper itself.
+behave during training and why such models sometimes fail to train at all. The paper  investigates the reason as to why Physics informed neural network have a difficulty to train through the lens of Neural Tangent Kernel (NTK) theory. 
+This report presents the implementation and results produced for the toy problem, *Poisson 1D* equation from the NTK perspective, but also observe how training behaves using a different optimizer, Adam. Moreover, to provide insight on whether the NTK theory is applicable on other PDE problems. The Viscous Burger 1D PDE is also analysed.
+
 
 ## Background Theory/Understanding
 
@@ -163,7 +170,9 @@ infinite-width limit, the NTK converges to a limiting kernel which is constant t
 * Formal ending, can be very brief and short
 
 # References
-* [1] Eugene Golikov, Eduard Pokonechnyy, and Vladimir Korviakov. Neural Tangent Kernel: A Survey. 2022. arXiv: 2208.13614 [cs.LG].
-* [2] Arthur Jacot, Franck Gabriel, and Clément Hongler. “Neural Tangent Kernel: Convergence and Generalization in Neural Networks”. In: CoRR abs/1806.07572 (2018). arXiv: 1806.07572. url: http://arxiv.org/abs/1806.07572.
-* [3] Maziar Raissi, Paris Perdikaris, and George E Karniadakis. “Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations”. In: Journal of Computational Physics 378 (2019), pp. 686–707.
-* [4] Sifan Wang, Xinling Yu, and Paris Perdikaris. When and why PINNs fail to train: A neural tangent kernel perspective. 2020. doi:10.48550/ARXIV.2007.14527. url: https://arxiv.org/abs/2007.14527
+* [1] Maziar Raissi, Paris Perdikaris, and George E Karniadakis. “Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations”. In: Journal of Computational Physics 378 (2019), pp. 686–707.
+* [2] Sifan Wang, Xinling Yu, and Paris Perdikaris. When and why PINNs fail to train: A neural tangent kernel perspective. 2020. doi:10.48550/ARXIV.2007.14527. url: https://arxiv.org/abs/2007.14527
+* [3] Eugene Golikov, Eduard Pokonechnyy, and Vladimir Korviakov. Neural Tangent Kernel: A Survey. 2022. arXiv: 2208.13614 [cs.LG].
+* [4] Arthur Jacot, Franck Gabriel, and Clément Hongler. “Neural Tangent Kernel: Convergence and Generalization in Neural Networks”. In: CoRR abs/1806.07572 (2018). arXiv: 1806.07572. url: http://arxiv.org/abs/1806.07572.
+
+
