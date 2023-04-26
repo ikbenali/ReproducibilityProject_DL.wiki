@@ -122,6 +122,10 @@ Our main goal for this project was to implement the Physics Informed Neural Netw
 * Need to reproduce fig 1 and fig 2 of the paper
 * What do these results mean
 
+*Reproduction of Figure 1 from the paper
+    *Plot of $K$, $K_{uu}$ and $K_{rr}$ at initialization ($n = 0$)
+
+*Reproduction of Figure 2 from the paper
 
 The reproducibility project of the paper concerns to reproduce the results given in the Figure 1 and 2
 of the paper.
