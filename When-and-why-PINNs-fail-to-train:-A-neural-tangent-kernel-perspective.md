@@ -121,18 +121,14 @@ matrices can expressed as following:
 * Need to reproduce fig 1 and fig 2 of the paper
 * What do these results mean
 
-The reproducibility project of the paper concerns to reproduce the results given in the Figure 1 and 2
-of the paper, as shown below.
+* Reproduction of Figure 1 from the paper
+    * Plot of $K$, $K_{uu}$ and $K_{rr}$ at initialization ($n = 0$) for the 1D Poisson Equation $u(x) = sin(aπx)$ with a $width = 100$
 
-![image](https://user-images.githubusercontent.com/49863088/234566529-607dde17-3095-4c3a-a7f7-51a09d1747d3.png)
-<p align="center"> 
-    <i> Figure 2: Item reproduction 1
-</p>
+* Reproduction of Figure 2 from the paper
+    1. the relative change of parameters
+    2. the relative change of the NTK over the iterations for the three different layer widths
+    3. the eigenvalue of the NTK at initialization for $width = 500$ at initialization $(n = 0)$ and at the end of training $(n = 10 000)$
 
-![image](https://user-images.githubusercontent.com/49863088/234567009-54e66a25-1936-4c04-bb96-42b729bf71bf.png)
-<p align="center"> 
-    <i> Figure 3: Item reproduction 2
-</p>
 
 Figure 3 shows the eigenvalues of and $K$, $K_{uu}$ and $K_{rr}$ over the indices at initialization (n = 0)
 for the 1D Poisson Equation from 1.2.1 $u(x) = sin(aπx)$. The width used is 100.
