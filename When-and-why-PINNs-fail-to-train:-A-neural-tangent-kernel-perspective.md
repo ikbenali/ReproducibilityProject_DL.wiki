@@ -38,8 +38,6 @@ as a composite loss function as shown by:
 Where $L_{r}$ denotes the loss of PDE residual and $L_{b}$ denotes the loss w.r.t. to the boundary
 condition.
 
-///////////////////////////////////////////////////NTK
-
 The Neural Tangent Kernel (NTK) Theory has been presented in the original work [2], whereby a
 fully conected neural network was studied in the infinite-width limit, where the neurons of a network’s
 hidden layer(s) are infinitely wide, as a network function $F(x, θ)$, that maps an input vector $x$ to an
@@ -55,9 +53,7 @@ and for the latter one would study convergence of the training through a complex
 function.
 
 The formulation of the NTK concerns the inner product of the network function gradient with respect
-to the parameters $θ(t)$ at (training) time t.
-
-**_ALA_**
+to the parameters $θ(t)$ at (training) time $t$.
 
 <p align="center"> $K_{t}(x,x') = \left\langle \frac{\partial \mathcal{F}(x,\theta(t))}{\partial \theta}, \frac{\partial \mathcal{F}(x,\theta(t))}{\partial \theta} \right\rangle$ </p>
 
