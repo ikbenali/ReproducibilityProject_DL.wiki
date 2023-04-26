@@ -158,8 +158,8 @@ For verifying the convergence, the authors use a network with one hidden layer. 
 3. Use Pytorch Autograd to derive the necessary differential terms (e.g. $u_{x} = \frac{\partial \hat{u}}{\partial x}, u_{xx} = \frac{\partial^{2}\hat{u}}{\partial^{2}x}$) with $\hat{u}$
 4. Compute the loss using the composite loss function (Equation \ref{eq:pde_loss})
 5. Calculate the gradient of the loss with respect to the parameters \textit{for each loss term}
-6. \textbf{NTK:} Compute the NTK matrix using the gradient terms of the respective loss term.
-7. \textbf{NTK adaptive weight:} At each or every Nth interval one can compute the eigenvalues of the submatrices $\mathbf{K_{uu}, K_{rr}}$ and use them for the update step
+6. $\mathbf{NTK:}$ Compute the NTK matrix using the gradient terms of the respective loss term.
+7. $\mathbf{NTK adaptive weight:}$ At each or every Nth interval one can compute the eigenvalues of the submatrices $\mathbf{K_{uu}, K_{rr}}$ and use them for the update step
 8. Update the parameter $\theta$ using gradient descent.
 
 
