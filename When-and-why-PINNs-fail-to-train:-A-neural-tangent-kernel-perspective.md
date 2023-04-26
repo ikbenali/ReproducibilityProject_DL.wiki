@@ -121,9 +121,10 @@ Our main goal for this project was to implement the Physics Informed Neural Netw
 ### Replication goals
 * Need to reproduce fig 1 and fig 2 of the paper
 * What do these results mean
+
+
 The reproducibility project of the paper concerns to reproduce the results given in the Figure 1 and 2
 of the paper.
-
 In figure 1 of the paper the eigenvalues of and $K$, $K_{uu}$ and $K_{rr}$ over the indices at initialization (n = 0)
 for the 1D Poisson Equation from 1.2.1 $u(x) = sin(aπx)$ are plotted. The width used is 100.
 The NTK formulation was defined earlier. As K is defined as the inner product of the network
@@ -136,8 +137,6 @@ change in the parameters. A low eigenvalue for $K$ indicates a low change or res
 to changing parameters. Looking at the figures, can be seen that the eigenvalues for $K_{uu}$ are much
 smaller than the eigenvalues for $K_{rr}$. This shows a discrepancy between the two which the authors
 suspect to be one of the fundamental reasons for PINNs to often fail.
-
-
 
 For verifying the convergence, in figure 2 of the paper the authors use a network with one hidden layer. The batch sizes, $N_r$ and $N_b$ are set to 100. The network approximates the solution for the "toy problem" with frequency amplitude a = 1. Thus the solution used is $u(x) = \sin(\pi x)$. This network is trained over 10 000 iterations with a small learning rate of $10^{-5}$ using layer widths of $10$, $100$ and $500$. The results are then plotted in three different windows. Window (a) shows the relative change of parameters, (b) 
 the relative change of the NTK over the iterations for the three different layer widths. Window (c) shows the eigenvalue of the NTK for the width 500 at initialization (n = 0) and at the end of training (n = 10 000).  
