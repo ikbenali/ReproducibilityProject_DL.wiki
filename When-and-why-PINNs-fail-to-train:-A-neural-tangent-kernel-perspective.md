@@ -41,9 +41,8 @@ condition.
 The Neural Tangent Kernel (NTK) Theory has been presented in the original work [2], whereby a
 fully conected neural network was studied in the infinite-width limit, where the neurons of a network’s
 hidden layer(s) are infinitely wide, as a network function $F(x, θ)$, that maps an input vector $x$ to an
-3
-output vector $y = F(x, θ)$ with $θ$ being a parameter vector of the NN. At initialization a NN will
-converge to a Gaussian Process in the infinite-width limit as shown in Figure 2. During training it has
+3 output vector $y = F(x, θ)$ with $θ$ being a parameter vector of the NN. At initialization a NN will
+converge to a Gaussian Process in the infinite-width limit. During training it has
 been shown that the dynamics or evolution of $F(x, θ)$ can be described as a kernel, which is random
 at initialization and varies during training, but in the infinite-width limit it converges to an explicit
 limiting kernel, the Neural Tangent Kernel, staying constant during training. This made it possible
@@ -70,7 +69,6 @@ L[u](t) = L[u](x_{r}, \theta(t)) = \{L[u](x_{r}^{i},\theta(t))\}_{i=1}^{N_{r}}
 
 It can then be defined on how the solution $u(t)$ and
 $L\[u](t)$ evolve during training by gradient descent, which is expressed as:
-
 
 ```math
 \begin{bmatrix}
