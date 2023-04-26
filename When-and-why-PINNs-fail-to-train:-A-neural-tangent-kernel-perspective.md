@@ -61,7 +61,6 @@ to the parameters $θ(t)$ at (training) time t.
 
 <p align="center"> $K_{t}(x,x') = \left\langle \frac{\partial \mathcal{F}(x,\theta(t))}{\partial \theta}, \frac{\partial \mathcal{F}(x,\theta(t))}{\partial \theta} \right\rangle$ </p>
 
-$L_{U}$
 Following the expression of the NTK and the general form of PINN, the authors of the paper have applied NTK theory to PINN. Defining the data points 
 
 ```math
