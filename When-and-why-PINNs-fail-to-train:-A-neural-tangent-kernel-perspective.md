@@ -143,7 +143,7 @@ For verifying the convergence, the authors use a network with one hidden layer. 
 
 ### Implementation
 
-
+PINN Training
 1. Randomly generate $N$ samples of input $x$ of the boundary $x \in \Omega$
 2. Pass the samples through the PINN $\mathcal{N}(x,\theta)$ with initially random weights and biases to compute predicted solution $\hat{u}$
 3. Use Pytorch Autograd to derive the necessary differential terms (e.g. $u_{x} = \frac{\partial \hat{u}}{\partial x}, u_{xx} = \frac{\partial^{2}\hat{u}}{\partial^{2}x}$) with $\hat{u}$
@@ -152,7 +152,7 @@ For verifying the convergence, the authors use a network with one hidden layer. 
 6. Update the parameter $\theta$ using gradient descent.
 
 
-
+NTK Calculation
 1. Randomly generate $N$ samples of input $x$ of the boundary $x \in \Omega$
 2. Pass the samples through the PINN $\mathcal{N}(x,\theta)$ with initially random weights and biases to compute predicted solution $\hat{u}$
 3. Use Pytorch Autograd to derive the necessary differential terms (e.g. $u_{x} = \frac{\partial \hat{u}}{\partial x}, u_{xx} = \frac{\partial^{2}\hat{u}}{\partial^{2}x}$) with $\hat{u}$
