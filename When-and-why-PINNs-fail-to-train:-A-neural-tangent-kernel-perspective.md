@@ -94,6 +94,24 @@ $L[u](t)$ evolve during training by gradient descent, which is expressed as:
     L[\hat{u}](\mathbf{x_{r}, \theta(t)}) - f(\mathbf{x_{r}})
 \end{bmatrix}
 ```
+
+As is evident from the NTK matrix $K(t)$ above, there are multiple sub matrices (sub kernels),
+$Kuu$, $Kur$, $Krr$ in the NTK, for which each kernel can be related to convergence of the respective
+losses. The full matrix, K can is used as an indicator of the overall loss. Each (i, j)-th entry of the
+matrices can expressed as following:
+
+```math
+\begin{align}
+\begin{split}
+  (K_{uu})_{ij}(t) &= 
+  \left\langle \frac{d\hat{u}(x_{b}^{i}, \theta(t) )}{d\theta}, \frac{d\hat{u}(x_{b}^{j}, \theta(t) )}{d\theta} \right\rangle \\
+  (K_{ur})_{ij}(t) &= 
+  \left\langle \frac{d\hat{u}(x_{b}^{i}, \theta(t) )}{d\theta}, \frac{dL[\hat{u}](x_{r}^{j}, \theta(t) )}{d\theta} \right\rangle \\
+  (K_{rr})_{ij}(t) &= 
+  \left\langle \frac{dL[\hat{u}](x_{r}^{i}, \theta(t) )}{d\theta}, \frac{dL[\hat{u}](x_{r}^{j}, \theta(t) )}{d\theta} \right\rangle 
+\end{split}
+\end{align}
+```
                                                  
 * PINN + NTK theory, very short and brief. Just put main equations and figures and that's it
 
