@@ -123,18 +123,7 @@ Our main goal for this project was to implement the Physics Informed Neural Netw
 * What do these results mean
 The reproducibility project of the paper concerns to reproduce the results given in the Figure 1 and 2
 of the paper, as shown below.
-
-![image](https://user-images.githubusercontent.com/49863088/234566529-607dde17-3095-4c3a-a7f7-51a09d1747d3.png)
-<p align="center"> 
-    <i> Figure 2: Item reproduction 1
-</p>
-
-![image](https://user-images.githubusercontent.com/49863088/234567009-54e66a25-1936-4c04-bb96-42b729bf71bf.png)
-<p align="center"> 
-    <i> Figure 3: Item reproduction 2
-</p>
-
-Figure 3 shows the eigenvalues of and $K$, $K_{uu}$ and $K_{rr}$ over the indices at initialization (n = 0)
+Figure 1 from the paper shows the eigenvalues of and $K$, $K_{uu}$ and $K_{rr}$ over the indices at initialization (n = 0)
 for the 1D Poisson Equation from 1.2.1 $u(x) = sin(aπx)$. The width used is 100.
 The NTK formulation was defined in 11. As K is defined as the inner product of the network
 function gradient with respect to the parameters $θ$, the submatrices $K_{uu}$ and $K_{rr}$ are defined as the
@@ -143,8 +132,7 @@ $θ$.
 
 
 
-For verifying the convergence, the authors use a network with one hidden layer. The batch sizes, $N_r$ and $N_b$ are set to 100. The network approximates the solution for the "toy problem"  with frequency amplitude a = 1. Thus the solution used is $u(x) = \sin(\pi x)$. This network is trained over 10 000 iterations with a small learning rate of {$10^{-5}$} using layer widths of $10$, $100$ and $500$. The results are shown in Figure 3. Window (a) shows the relative change of parameters $\frac{\norm{\theta(n)-\theta(0)}_2}{\norm{\theta(0)}_2 }$
- aa  
+For verifying the convergence, the authors use a network with one hidden layer. The batch sizes, $N_r$ and $N_b$ are set to 100. The network approximates the solution for the "toy problem"  with frequency amplitude a = 1. Thus the solution used is $u(x) = \sin(\pi x)$. This network is trained over 10 000 iterations with a small learning rate of {$10^{-5}$} using layer widths of $10$, $100$ and $500$. The results are shown in Figure 2 from the paper in three different windows. Window (a) shows the relative change of parameters $\frac{\norm{\theta(n)-\theta(0)}_2}{\norm{\theta(0)}_2 }$, (b) 
 $\frac{\norm{K(n)-K(0)}_2}{\norm{K(0)}_2 }$ over the iterations for the three different layer widths. Window (c) shows the eigenvalue of the NTK for the width 500 at initialization (n = 0) and at the end of training (n = 10 000).  
 
 ### Experimentation
