@@ -181,6 +181,7 @@ uhat_xx = torch.autograd.grad(uhat_x, x, grad_outputs=torch.ones_like(uhat_x), c
 5. Calculate the gradient of the loss with respect to the parameters
 6. Update the parameter $\theta$ using gradient descent.
 
+Thereafter we implemented the calculation of the Neural Tangent Kernel (NTK) to analyze the behavior of the network during training. The NTK was computed using the following steps:
 
 NTK Calculation
 1. Randomly generate $N$ samples of input $x$ of the boundary $x \in \Omega$
