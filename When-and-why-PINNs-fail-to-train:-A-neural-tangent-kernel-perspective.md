@@ -127,7 +127,11 @@ matrices can expressed as following:
 * What do these results mean
 
 * Reproduction of Figure 1 from the paper
-    * Plot of $K$, $K_{uu}$ and $K_{rr}$ at initialization ($n = 0$) for the 1D Poisson Equation $u(x) = sin(aπx)$ with a $width = 100$
+    * Plot the eigenvalues of $K$, $K_{uu}$ and $K_{rr}$ at initialization ($n = 0$) for the 1D Poisson Equation $u(x) = sin(aπx)$ with a $width = 100$
+    * The eigenvalues provide great insight into the NTK’s and its submatrices sensitivity w.r.t the
+      change in the parameters. A low eigenvalue for K indicates a low change or response in the network 
+      to changing parameters. 
+
 
 * Reproduction of the subfigures from Figure 2 from the paper
     1. The relative change of parameters $\theta$
