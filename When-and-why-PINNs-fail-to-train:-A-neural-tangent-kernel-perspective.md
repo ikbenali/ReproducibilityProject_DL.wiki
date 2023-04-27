@@ -136,7 +136,16 @@ matrices can expressed as following:
 
 
 ### Implementation
+As a first step we defined the 1D Poisson equation's forcing and boundary function:
+```python
+# Forcing function
+def f(x):
+    return -16 * np.pi ** 2 * torch.sin(4 * np.pi * x)
 
+# Boundary condition
+def g(x):
+    return torch.zeros_like(x)
+```
 PINN Training
 1. Randomly generate $N$ samples of input $x$ of the boundary $x \in \Omega$
 2. Pass the samples through the PINN $\mathcal{N}(x,\theta)$ with initially random weights and biases to compute predicted solution $\hat{u}$
