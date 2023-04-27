@@ -157,9 +157,9 @@ def g_x(x, xb):
 ```
 Our implementation of the PINN class includes one hidden (PyTorch) linear layer and utilizes Xavier weight initialization. The training process of our PINN can be outlined as follows:
 1. Randomly generate $N$ samples of input $x$ of the boundary $x \in \Omega$
-2. Pass the samples through the PINN $\mathcal{N}(x,\theta)$ with initially random weights and biases to compute predicted solution $\hat{u}$
-3. Use Pytorch Autograd to derive the necessary differential terms (e.g. $u_{x} = \frac{\partial \hat{u}}{\partial x}, u_{xx} = \frac{\partial^{2}\hat{u}}{\partial^{2}x}$) with $\hat{u}$
-4. Compute the loss using the composite loss function (Equation $L(\theta)$ = $L_{r}(\theta)$ + $L_{b}(\theta)$)
+2. Pass the samples through the PINN $\mathcal{N}(x,\theta)$ to compute predicted solution $\hat{u}$
+3. Use Pytorch Autograd to derive the necessary differential terms ( e.g. $u_{x} = \frac{\partial \hat{u}}{\partial x}, u_{xx} = \frac{\partial^{2}\hat{u}}{\partial^{2}x}$ ) with $\hat{u}$
+4. Compute the loss using the composite loss function ( Equation $L(\theta)$ = $L_{r}(\theta)$ + $L_{b}(\theta)$ )
 5. Calculate the gradient of the loss with respect to the parameters
 6. Update the parameter $\theta$ using gradient descent.
 
