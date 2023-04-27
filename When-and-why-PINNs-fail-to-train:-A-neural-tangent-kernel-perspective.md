@@ -136,21 +136,30 @@ matrices can expressed as following:
 
 
 ### Implementation
-As a first step we defined the 1D Poisson equation's forcing and boundary function:
+We began by importing the necessary packages, including PyTorch, which we utilized in creating the PINN. Additionally, we implemented the forcing and boundary functions for the 1D Poisson equation, as defined in the article, using the following Python code block: 
 ```python
 # Forcing function
-def f(x):
-    return -16 * np.pi ** 2 * torch.sin(4 * np.pi * x)
+def f_x(a, x):
+    fx = -(a**2)*(torch.pi**2)*torch.sin(a*torch.pi*x)
+    return fx.view(-1,1)
 
 # Boundary condition
-def g(x):
-    return torch.zeros_like(x)
+def g_x(x, xb):
+    ub = torch.zeros(x.size(), dtype=dtype)
+
+    xb1_idx = torch.where(x == xb[0])[0]
+    xb2_idx = torch.where(x == xb[1])[0]
+
+    ub[xb1_idx] = 0
+    ub[xb2_idx] = 0
+
+    return ub.view(-1,1)
 ```
-PINN Training
+Our implementation of the PINN class includes one hidden (PyTorch) linear layer and utilizes Xavier weight initialization. The training process of our PINN can be outlined as follows:
 1. Randomly generate $N$ samples of input $x$ of the boundary $x \in \Omega$
 2. Pass the samples through the PINN $\mathcal{N}(x,\theta)$ with initially random weights and biases to compute predicted solution $\hat{u}$
 3. Use Pytorch Autograd to derive the necessary differential terms (e.g. $u_{x} = \frac{\partial \hat{u}}{\partial x}, u_{xx} = \frac{\partial^{2}\hat{u}}{\partial^{2}x}$) with $\hat{u}$
-4. Compute the loss using the composite loss function (Equation \ref{eq:pde_loss})
+4. Compute the loss using the composite loss function (Equation $L(\theta)$ = $L_{r}(\theta)$ + $L_{b}(\theta)$)
 5. Calculate the gradient of the loss with respect to the parameters
 6. Update the parameter $\theta$ using gradient descent.
 
