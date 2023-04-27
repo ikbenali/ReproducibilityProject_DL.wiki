@@ -136,6 +136,7 @@ matrices can expressed as following:
 
 
 ### Implementation
+#### Setup
 We began by importing the necessary packages, including PyTorch, which we utilized in creating the PINN. Additionally, we implemented the forcing and boundary functions for the 1D Poisson equation, as defined in the article, using the following Python code block: 
 ```python
 # Forcing function
@@ -155,6 +156,7 @@ def g_x(x, xb):
 
     return ub.view(-1,1)
 ```
+#### PINN
 Our implementation of the PINN class includes one hidden (PyTorch) linear layer and utilizes Xavier weight initialization. The training process of our PINN can be outlined as follows:
 1. Randomly generate $N$ samples of input $x$ of the boundary $x = 0,1$ and of the residual $x \in [0,1]$
 ```python
@@ -181,6 +183,7 @@ uhat_xx = torch.autograd.grad(uhat_x, x, grad_outputs=torch.ones_like(uhat_x), c
 5. Calculate the gradient of the loss with respect to the parameters
 6. Update the parameter $\theta$ using gradient descent.
 
+#### NTK
 Thereafter we implemented the calculation of the Neural Tangent Kernel (NTK) to analyze the behavior of the network during training. The NTK was computed using the following steps:
 
 NTK Calculation
