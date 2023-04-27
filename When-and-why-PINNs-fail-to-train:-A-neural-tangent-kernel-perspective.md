@@ -184,17 +184,9 @@ uhat_xx = torch.autograd.grad(uhat_x, x, grad_outputs=torch.ones_like(uhat_x), c
 6. Update the parameter $\theta$ using gradient descent.
 
 #### NTK
-Thereafter we implemented the calculation of the Neural Tangent Kernel (NTK) to analyze the behavior of the network during training. The NTK was computed using the following steps:
-
-NTK Calculation
-1. Randomly generate $N$ samples of input $x$ of the boundary $x \in \Omega$
-2. Pass the samples through the PINN $\mathcal{N}(x,\theta)$ with initially random weights and biases to compute predicted solution $\hat{u}$
-3. Use Pytorch Autograd to derive the necessary differential terms (e.g. $u_{x} = \frac{\partial \hat{u}}{\partial x}, u_{xx} = \frac{\partial^{2}\hat{u}}{\partial^{2}x}$) with $\hat{u}$
-4. Compute the loss using the composite loss function (Equation \ref{eq:pde_loss})
-5. Calculate the gradient of the loss with respect to the parameters \textit{for each loss term}
-6. $\mathbf{NTK:}$ Compute the NTK matrix using the gradient terms of the respective loss term.
-7. $\mathbf{NTK adaptive weight:}$ At each or every Nth interval one can compute the eigenvalues of the submatrices $\mathbf{K_{uu}, K_{rr}}$ and use them for the update step
-8. Update the parameter $\theta$ using gradient descent.
+We implemented the calculation of the Neural Tangent Kernel (NTK) to analyze the behavior of the network during training. The NTK was computed using the following steps:
+1. Compute the Jacobian of the network output $\hat{u}^{b}$ and $\hat{u}^{r}_{xx}$ w.r.t. the weights.
+2. Compute the dot product of Jacobians for each input pair. 
 
 
 * Two seperate codes, to cross-refernce results
