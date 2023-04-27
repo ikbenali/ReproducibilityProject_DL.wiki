@@ -188,8 +188,7 @@ We implemented the calculation of the Neural Tangent Kernel (NTK) using the foll
 1. Compute the Jacobian of the network output $\hat{u}^{b}$ and $\hat{u}^{r}_{xx}$ w.r.t. the weights.
 2. Compute the dot product of the Jacobians for each input pair of $x_{b}$ and $x_{r}$ to obtain $Kuu$, $Kur$ and $Krr$. 
 
-In order to analyze the network's behaviour using the NTK matrices, we also had to compute 
-
+In order to analyze the network's behaviour using the NTK matrices, we also had to compute each NTK submatrix's eigenvalues.
 
 * Two seperate codes, to cross-refernce results
 * 1 Person who verifies code and reads theory
