@@ -156,9 +156,27 @@ def g_x(x, xb):
     return ub.view(-1,1)
 ```
 Our implementation of the PINN class includes one hidden (PyTorch) linear layer and utilizes Xavier weight initialization. The training process of our PINN can be outlined as follows:
-1. Randomly generate $N$ samples of input $x$ of the boundary $x \in \Omega$
+1. Randomly generate $N$ samples of input $x$ of the boundary $x = 0,1$ and of the residual $x \in [0,1]$
+```python
+# Number of samples (N)
+nr = 100
+nb = 100
+
+# Residual input samples (xr)
+xr = torch.rand(nr, 1)
+
+# Boundary input samples (xb)
+xb = torch.cat((torch.zeros(nb//2, 1), torch.ones(nb//2, 1)), dim=0)
+perm = torch.randperm(nb)
+xb = xb[perm]
+```
 2. Pass the samples through the PINN $\mathcal{N}(x,\theta)$ to compute predicted solution $\hat{u}$
 3. Use Pytorch Autograd to derive the necessary differential terms ( e.g. $u_{x} = \frac{\partial \hat{u}}{\partial x}, u_{xx} = \frac{\partial^{2}\hat{u}}{\partial^{2}x}$ ) with $\hat{u}$
+```python
+# Calculate second derivative of uhat: 'uhat_xx'
+uhat_x = torch.autograd.grad(uhat, x, grad_outputs=torch.ones_like(uhat), create_graph=True)[0]
+uhat_xx = torch.autograd.grad(uhat_x, x, grad_outputs=torch.ones_like(uhat_x), create_graph=True)[0]
+```
 4. Compute the loss using the composite loss function ( Equation $L(\theta)$ = $L_{r}(\theta)$ + $L_{b}(\theta)$ )
 5. Calculate the gradient of the loss with respect to the parameters
 6. Update the parameter $\theta$ using gradient descent.
