@@ -184,9 +184,11 @@ uhat_xx = torch.autograd.grad(uhat_x, x, grad_outputs=torch.ones_like(uhat_x), c
 6. Update the parameter $\theta$ using gradient descent.
 
 #### NTK
-We implemented the calculation of the Neural Tangent Kernel (NTK) to analyze the behavior of the network during training. The NTK was computed using the following steps:
+We implemented the calculation of the Neural Tangent Kernel (NTK) using the following steps:
 1. Compute the Jacobian of the network output $\hat{u}^{b}$ and $\hat{u}^{r}_{xx}$ w.r.t. the weights.
-2. Compute the dot product of Jacobians for each input pair. 
+2. Compute the dot product of Jacobians for each input pair of $x_{b}$ and $x_{r}$. 
+
+In order to analyze the network's behaviour using the NTK matrices, we also had to compute 
 
 
 * Two seperate codes, to cross-refernce results
