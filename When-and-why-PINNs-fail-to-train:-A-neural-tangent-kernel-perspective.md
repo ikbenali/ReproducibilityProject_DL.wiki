@@ -450,18 +450,6 @@ An interesting question that arises is how a different optimization strategy aff
 
 We can observe from Figure 5(a,b) that the Adam optimizer exhibits a greater relative parameter change and reaches a more optimal solution with reduced loss. Additionally, the loss progression trajectory throughout all iterations appears smoother for the Adam optimizer in comparison to SGD. This observation is consistent with the common understanding that the Adam optimizer is better at avoiding unstable fluctuations near the minimum, which is not the case with SGD. Additionally, Figure 5(c) shows that the convergence rate is higher for the Adam optimizer for both boundary and residual terms, which supports Adam's well-known property of achieving faster convergence than SGD.
 
-<p align="center">
-  <img src="https://user-images.githubusercontent.com/49863088/235155081-26dc7100-6b8c-4f32-8116-0b869ef4c286.png" width="1000" alt="4K Mountains Wallpaper"/>
-  <br>
-  <i><b>Figure 4:</b> 4K Mountains Wallpaper<sup><a href="#ref1">[1]</a></sup></i>
-</p>
-
-<p align="center">
-  <img src="https://user-images.githubusercontent.com/49863088/235155286-422cbb70-6603-4724-82eb-34451d8601c5.png" width="1000" alt="4K Mountains Wallpaper"/>
-  <br>
-  <i><b>Figure 4:</b> 4K Mountains Wallpaper<sup><a href="#ref1">[1]</a></sup></i>
-</p>
-
 ### Burgers' equation
 
 * Show results from experiments
