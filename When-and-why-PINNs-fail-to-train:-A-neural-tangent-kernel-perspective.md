@@ -190,7 +190,7 @@ In order to analyze the network's behaviour using the NTK matrices, we also had 
 
 ## Experimentation [Adam and Burgers' Equation]
 ### Adam optimization
-An interesting question that arises is how a different optimization strategy affects the training dynamics of the PINN and its associated NTK. The study employed standard gradient descent, yet optimization methods incorporating momentum and RMSprop, such as Adam, generally have a higher convergence rate and tend to lead to more optimal solutions.  We implemented Adam and looked at its convergence rate compared to vanilla SGD. The results can be found in figure ...
+An interesting question that arises is how a different optimization strategy affects the training dynamics of the PINN and its associated NTK. The study employed standard gradient descent, yet optimization methods incorporating momentum and RMSprop, such as Adam, generally have a higher convergence rate and tend to lead to more optimal solutions.  We implemented the Adam optimizer and compared its convergence rate with that of the vanilla Stochastic Gradient Descent (SGD). The findings are illustrated in Figure ...
 ### Burgers' equation
 
 * Show results from experiments
