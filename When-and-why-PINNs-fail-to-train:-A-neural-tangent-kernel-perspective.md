@@ -416,7 +416,7 @@ def compute_jacobian(self, x, grad_fn, residual_fn):
 ```
 
 ## 5. Results
-### Result 1
+### 5.1 Result 1
 
 Result 1 concerned primary result of the initial initialization of the NTK matrices for different frequency amplitudes. This result is shown in the figure below
 
@@ -450,7 +450,7 @@ It can be observed from the figure above that the network requires more adaptati
 
 The figure above shows clear indication that the boundary layer convergence is lower and more fluctuating than the PDE residual. Indicating more trouble in capturing the underlying solution.
 
-### Result 2
+### 5.2 Result 2
 
 For result 2, the PINN was investigated for several width and the reproduced main result is shown in the figures below.
 
