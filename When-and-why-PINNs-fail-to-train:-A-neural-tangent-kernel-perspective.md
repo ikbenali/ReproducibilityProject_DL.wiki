@@ -69,7 +69,7 @@ L[u](t) = L[u](x_{r}, \theta(t)) = \{L[u](x_{r}^{i},\theta(t))\}_{i=1}^{N_{r}}
 ```
 
 It can then be defined on how the solution $u(t)$ and
-$/L[u](t)$ evolve during training by gradient descent, which is expressed as:
+$\L[u](t)$ evolve during training by gradient descent, which is expressed as:
 
 
 ```math
