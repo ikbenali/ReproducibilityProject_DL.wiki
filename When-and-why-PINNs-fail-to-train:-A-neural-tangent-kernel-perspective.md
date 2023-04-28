@@ -409,7 +409,7 @@ def compute_jacobian(self, x, grad_fn, residual_fn):
     return J_y
 ```
 
-## Results
+## 5. Results
 <p align="center">
   <img src="https://user-images.githubusercontent.com/49863088/235143415-a9a6d3b4-db46-4532-9f14-16f0be76e916.png" width="1000" alt="Reproduction of Figure 1 of the paper"/>
   <br>
@@ -447,8 +447,6 @@ An interesting question that arises is how a different optimization strategy aff
   <br>
   <i><b>Figure 5:</b> Comparison of SGD and Adam Optimizers: Figure (a) illustrates the variation in parameter adjustments for both optimizers throughout all iterations, Figure (b) displays the progression of loss values across all iterations, and Figure (c) demonstrates the convergence rate for boundary and residual terms corresponding to each optimizer [Implementation #2]<sup><a href="#ref1">[1]</a></sup></i>
 </p>
-
-
 
 
 <p align="center">
