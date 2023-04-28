@@ -136,6 +136,7 @@ matrices can expressed as following:
     1. The relative change of parameters $\theta$
     2. The relative change of the NTK $K$ over the iterations for the three layer widths = $10$, $100$ and $500$
     3. The eigenvalue of the NTK at initialization for $width = 500$ at initialization $(n = 0)$ and at the end of training $(n = 10 000)$
+    * These results give insight to the behavior of the NN as the width increases and aims to support the NTK theory for the infinite width limit.
 
 
 ### Implementation
