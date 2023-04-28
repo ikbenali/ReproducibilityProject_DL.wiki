@@ -184,19 +184,19 @@ In order to analyze the network's behaviour using the NTK matrices, we also had 
 
 ## Results
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/49863088/235143415-a9a6d3b4-db46-4532-9f14-16f0be76e916.png" width="300" alt="Reproduction of Figure 1 of the paper"/>
+  <img src="https://user-images.githubusercontent.com/49863088/235143415-a9a6d3b4-db46-4532-9f14-16f0be76e916.png" width="1000" alt="Reproduction of Figure 1 of the paper"/>
   <br>
   <i><b>Figure 2:</b> Reproduction of Figure 1 of the paper<sup><a href="#ref1">[1]</a></sup></i>
 </p>
 
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/49863088/235143933-920986ad-31ce-4511-950a-b7f44807f3e5.png" width="300" alt="Reproduction of Figure 2 (a) and (b) of the paper"/>
+  <img src="https://user-images.githubusercontent.com/49863088/235143933-920986ad-31ce-4511-950a-b7f44807f3e5.png" width="1000" alt="Reproduction of Figure 2 (a) and (b) of the paper"/>
   <br>
   <i><b>Figure 3:</b> Reproduction of Figure 2 (a) and (b) of the paper<sup><a href="#ref1">[1]</a></sup></i>
 </p>
 
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/49863088/235144050-2eaa3ea7-7c49-46f3-a721-b26a575f33a3.png" width="300" alt="4K Mountains Wallpaper"/>
+  <img src="https://user-images.githubusercontent.com/49863088/235144050-2eaa3ea7-7c49-46f3-a721-b26a575f33a3.png" width="1000" alt="4K Mountains Wallpaper"/>
   <br>
   <i><b>Figure 4:</b> 4K Mountains Wallpaper<sup><a href="#ref1">[1]</a></sup></i>
 </p>
