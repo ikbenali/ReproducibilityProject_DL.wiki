@@ -111,10 +111,10 @@ In our project, we strive to replicate the following outcomes from the target pa
 ## Reproducibility goals
 In our project, we strive to replicate the following outcomes from the target paper:
 ### Replication goals
-* Recreate Figure 1 and Figure 2 from the paper using PyTorch (original paper used TensorFlow)
-    * Reproduce the subfigures from Figure 1 of the paper
+* Recreate <b>Figure 1</b> and <b>Figure 2</b> from the paper using PyTorch (original paper used TensorFlow)
+    * Reproduce the subfigures from <b>Figure 1</b> of the paper
          * These subfigures display the eigenvalues of $K$, $K_{uu}$, and $K_{rr}$ at initialization ($n = 0$) for the 1D Poisson Equation $u(x) = sin(aπx)$ with different frequency component values of $a$ (1, 2, and 3) and a layer width of 100
-    * Reproduce the subfigures from Figure 2 of the paper
+    * Reproduce the subfigures from <b>Figure 2</b> of the paper
          * The relative change of parameters $\theta$
          * The relative change of the NTK $K$ over the iterations for the three layer widths = $10$, $100$ and $500$
          * The eigenvalue of the NTK at initialization for $width = 500$ at initialization $(n = 0)$ and at the end of training $(n = 10 000)$
