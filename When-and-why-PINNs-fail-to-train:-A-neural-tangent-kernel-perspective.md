@@ -189,7 +189,7 @@ In order to analyze the network's behaviour using the NTK matrices, we also had 
 ![image](https://user-images.githubusercontent.com/49863088/235143933-920986ad-31ce-4511-950a-b7f44807f3e5.png)
 ***Figure 3:** Reproduction of Figure 2 (a)&(b) of the paper[^1 ]*
 
-![image](https://user-images.githubusercontent.com/49863088/235144050-2eaa3ea7-7c49-46f3-a721-b26a575f33a3.png)
+<img src="[drawing.jpg](https://user-images.githubusercontent.com/49863088/235144050-2eaa3ea7-7c49-46f3-a721-b26a575f33a3.png)" alt="drawing" style="width:200px;"/>
 ***Figure 4:** Reproduction of Figure 2 (c) of the paper[^1 ]*
 
 
