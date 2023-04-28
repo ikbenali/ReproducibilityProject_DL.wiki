@@ -422,7 +422,7 @@ An interesting question that arises is how a different optimization strategy aff
 <p align="center">
   <img src="https://user-images.githubusercontent.com/81443641/235205803-d2fa1f5a-4996-4dc2-88f8-12c83f3a807a.png" width="1000" alt="AdamvsSGD"/
   <br>
-  <i><b>Figure 5:</b> Comparison SGD and Adam optimizer: (a) shows the relative parameter change for both optimizers over all iterations, (b) shows the loss over all iterations and (c) shows the convergence rate for the boundary and residual term for both optimizers<sup><a href="#ref1">[1]</a></sup></i>
+  <i><b>Figure 5:</b>Comparison of SGD and Adam Optimizers: Figure (a) illustrates the variation in parameter adjustments for both optimizers throughout all iterations, Figure (b) displays the progression of loss values across all iterations, and Figure (c) demonstrates the convergence rate for boundary and residual terms corresponding to each optimizer<sup><a href="#ref1">[1]</a></sup></i>
 </p>
 
 <p align="center">
