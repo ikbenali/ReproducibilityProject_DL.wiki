@@ -118,11 +118,7 @@ matrices can expressed as following:
 ## Reproducibility goals
 
 ### Replication goals
-* Need to reproduce fig 1 and fig 2 of the paper
-* What do these results mean
-
-### Replication goals
-* Need to reproduce fig 1 and fig 2 of the paper in PyTorch. (Tensorflow used in the paper)
+* Reproduction of figure 1 and figure 2 of the paper in PyTorch. (Tensorflow used in the paper)
     * Experimentation with a new PDE (Burger's equation)
     * Optimizer experimentation with ADAM 
 
