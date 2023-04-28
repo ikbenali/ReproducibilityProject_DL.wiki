@@ -115,9 +115,9 @@ In our project, we strive to replicate the following outcomes from the target pa
     * Reproduce the subfigures from <b>Figure 2</b> of the paper
          * These subfigures illustrate the relative change of parameters $\theta$ and the NTK over 10,000 iterations for different layer widths (10, 100, 500) in subfigures (a) and (b), as well as the difference between the eigenvalues of the NTK at initialization and at the end (n=10,000)
 #### Secondary
+* Implement the Adaptive Training Algorithm from the paper and investigate its impact
+* Investigate the performance of the Adam optimizer
 * Experiment with a new PDE (Burgers' equation)
-* Investigate the performance of the ADAM optimizer
-
 
 ### Implementation
 #### Setup
