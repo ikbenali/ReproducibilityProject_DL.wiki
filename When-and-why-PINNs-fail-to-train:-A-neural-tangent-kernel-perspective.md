@@ -123,8 +123,9 @@ matrices can expressed as following:
 
 
 ### Replication goals
-* Need to reproduce fig 1 and fig 2 of the paper
-* What do these results mean
+* Need to reproduce fig 1 and fig 2 of the paper in PyTorch. (Originals in Tensorflow)
+* Testing of a new PDE (Burger's equation)
+* Experimentation with ADAM (in addition to SGD)
 
 * Reproduction of Figure 1 from the paper
     * Plot the eigenvalues of $K$, $K_{uu}$ and $K_{rr}$ at initialization ($n = 0$) for the 1D Poisson Equation $u(x) = sin(aπx)$ with a $width = 100$
