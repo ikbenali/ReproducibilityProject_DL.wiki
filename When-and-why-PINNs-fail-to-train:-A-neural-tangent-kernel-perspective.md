@@ -13,10 +13,11 @@ or otherwise attributed to the paper itself.
 
 ## Background Theory/Understanding
 
-![Figure 1: PINN architecture](https://user-images.githubusercontent.com/49863088/234296670-148c0f39-8877-471a-a701-5faf95cbc138.png)
 <p align="center">
- <i> Figure 1: PINN architecture </i>
-</p>  
+  <img src="https://user-images.githubusercontent.com/49863088/234296670-148c0f39-8877-471a-a701-5faf95cbc138.png" width="1000" alt="PINN architecture"/>
+  <br>
+  <i><b>Figure 1:</b> PINN architecture<sup><a href="#ref1">[1]</a></sup></i>
+</p>
 
 A PINN, shown in Figure 1, learns to approximate the solution $u(x)$ by a (deep) Neural Network (NN)
 $N(x, t, θ)$ with parameters $θ$, which is a collection of all parameters in the network, for a non-linear
