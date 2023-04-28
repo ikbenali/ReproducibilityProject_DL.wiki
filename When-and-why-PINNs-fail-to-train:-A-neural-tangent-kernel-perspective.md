@@ -112,10 +112,7 @@ In our project, we strive to replicate the following outcomes from the target pa
     * Reproduce the subfigures from <b>Figure 1</b> of the paper
          * These subfigures display the eigenvalues of $K$, $K_{uu}$, and $K_{rr}$ at initialization ($n = 0$) for the 1D Poisson Equation $u(x) = sin(aπx)$ with different frequency component values of $a$ (1, 2, and 3) and a layer width of 100
     * Reproduce the subfigures from <b>Figure 2</b> of the paper
-         * The relative change of parameters $\theta$
-         * The relative change of the NTK $K$ over the iterations for the three layer widths = $10$, $100$ and $500$
-         * The eigenvalue of the NTK at initialization for $width = 500$ at initialization $(n = 0)$ and at the end of training $(n = 10 000)$
-         * These results give insight to the behavior of the NN as the width increases and aims to support the NTK theory for the infinite width         limit.
+         * These subfigures illustrate the relative change of parameters $\theta$ and the NTK over 10,000 iterations for different layer widths (10, 100, 500) in subfigures (a) and (b), as well as the difference between the eigenvalues of the NTK at initialization and at the end (n=10,000)
 * Experiment with a new PDE (Burgers' equation)
 * Investigate the performance of the ADAM optimizer
 
