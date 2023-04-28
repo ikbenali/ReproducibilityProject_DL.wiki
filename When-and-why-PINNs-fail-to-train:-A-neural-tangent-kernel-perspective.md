@@ -118,9 +118,9 @@ matrices can expressed as following:
 ## Reproducibility goals
 
 ### Replication goals
-* Reproduction of figure 1 and figure 2 of the paper in PyTorch. (Tensorflow used in the paper)
+* Reproduction of Figure 1 and Figure 2 of the paper in PyTorch. (Tensorflow used in the paper)
     * Experimentation with a new PDE (Burger's equation)
-    * Optimizer experimentation with ADAM 
+    * Optimizer experimentation with ADAM
 
 * Reproduction of Figure 1 from the paper
     * Plot the eigenvalues of $K$, $K_{uu}$ and $K_{rr}$ at initialization ($n = 0$) for the 1D Poisson Equation $u(x) = sin(aπx)$ with a $width = 100$
