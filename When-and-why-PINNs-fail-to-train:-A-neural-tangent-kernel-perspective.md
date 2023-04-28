@@ -106,8 +106,8 @@ matrices can expressed as following:
 * PINN + NTK theory, very short and brief. Just put main equations and figures and that's it
 
 ## Paper reprodruction
-In our project, we strive to replicate the following outcomes from the target paper:
 ### Reproducibility goals
+In our project, we strive to replicate the following outcomes from the target paper:
 #### Primary
 * Recreate <b>Figure 1</b> and <b>Figure 2</b> from the paper using PyTorch (original paper used TensorFlow)
     * Reproduce the subfigures from <b>Figure 1</b> of the paper
