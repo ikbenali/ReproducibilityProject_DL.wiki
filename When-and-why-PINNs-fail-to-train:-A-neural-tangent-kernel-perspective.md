@@ -54,8 +54,6 @@ function.
 The formulation of the NTK concerns the inner product of the network function gradient with respect
 to the parameters $θ(t)$ at (training) time t.
 
-**_ALA_**
-
 <p align="center"> $K_{t}(x,x') = \left\langle \frac{\partial \mathcal{F}(x,\theta(t))}{\partial \theta}, \frac{\partial \mathcal{F}(x,\theta(t))}{\partial \theta} \right\rangle$ </p>
 
 $L_{U}$
@@ -71,7 +69,7 @@ L[u](t) = L[u](x_{r}, \theta(t)) = \{L[u](x_{r}^{i},\theta(t))\}_{i=1}^{N_{r}}
 ```
 
 It can then be defined on how the solution $u(t)$ and
-$L[u](t)$ evolve during training by gradient descent, which is expressed as:
+$/L[u](t)$ evolve during training by gradient descent, which is expressed as:
 
 
 ```math
