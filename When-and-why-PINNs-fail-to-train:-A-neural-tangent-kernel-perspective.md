@@ -440,7 +440,7 @@ The results from Figures 3 and 4 show that the relative changes in the parameter
 
 ## Experimentation [Adam and Burgers' Equation]
 ### Adam optimization
-An interesting question that arises is how a different optimization strategy affects the training dynamics of the PINN and its associated NTK. The study employed Stochastic Gradient Ddescent (SGD), yet optimization methods incorporating momentum and RMSprop, such as Adam, generally have a higher convergence rate and tend to lead to more optimal solutions [].  We implemented the Adam optimizer and compared its convergence rate with that of the vanilla SGD. The findings are illustrated below in Figure 5. 
+An interesting question that arises is how a different optimization strategy affects the training dynamics of the PINN and its associated NTK. The study employed Stochastic Gradient Descent (SGD), yet optimization methods incorporating momentum and RMSprop, such as Adam, are in some cases better than SGD in terms of convergence rate and reaching an optimal solution. We implemented the Adam optimizer and compared its convergence rate with that of the vanilla SGD. The findings are illustrated below in Figure 5. 
 
 <p align="center">
   <img src="https://user-images.githubusercontent.com/81443641/235205803-d2fa1f5a-4996-4dc2-88f8-12c83f3a807a.png" width="1000" alt="AdamvsSGD"/
