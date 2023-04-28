@@ -19,7 +19,7 @@ Physics-informed Neural Network (PINN) concerns the application of neural networ
 
 The paper chosen for the reproducibility project investigates the reason as to why Physics informed neural network have a  difficulty to train through the lens of Neural Tangent Kernel (NTK) theory. In this reproducibility plan reference to this paper will be made as the authors of this paper. All information found is referenced or otherwise attributed to the paper itself.
 
-This report presents the implementation and results produced for the toy problem, *Poisson 1D* equation from the NTK perspective, but also observe how training behaves using a different optimizer, Adam. Moreover, to provide insight on whether the NTK theory is applicable on other PDE problems. The Viscous Burger 1D PDE is also analyzed.
+This report presents the implementation and results produced for the toy problem, *Poisson 1D* equation from the NTK perspective, but also observe how training behaves using a different optimizer, Adam. 
 
 # 2. Background Theory 
 
@@ -282,7 +282,6 @@ In our project, we strive to replicate the following outcomes from the target pa
 ### 4.1.2 Secondary
 * Investigate the performance of the Adam optimizer
 * Implement the Adaptive Training Algorithm from the paper and investigate its impact
-* Experiment with a new PDE (Burgers' equation)
 
 ## 4.2 Implementation
 
@@ -515,6 +514,7 @@ In this section some results of how the adaption algorithm adjusted the training
 
 ![Poisson1D_Epoch=10000_Optimizer=SGD_adapted_width_plot_NTK_change](https://user-images.githubusercontent.com/17042562/235224496-f48c899f-463a-4015-98bc-68e69a48ca4f.png)
 
+It can be seen that the algorithm works properly and adjusts to utilize the information gained through the NTK kernel
 
 * [1] When and why PINNs fail to train: A neural tangent kernel perspective https://arxiv.org/abs/2007.14527
 * [2] Solving Partial Differential Equations Using Deep Learning and Physical Constraints https://www.mdpi.com/2076-3417/10/17/5917#
