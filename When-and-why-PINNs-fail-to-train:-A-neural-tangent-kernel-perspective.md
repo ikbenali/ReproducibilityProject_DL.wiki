@@ -245,15 +245,11 @@ $$
 Here we can observe that changing the values of hyperparameters $\lambda_{b}$ and $\lambda_{r}$ also directly changes the eigenvalues of the NTK matrix $\tilde{\mathbf{K}}(t)$. So by introducing these two hyperparameters and tuning them, the rate of convergence can be controlled for each loss term individually. In order to prevent under or overfitting, they are tuned in such a way that both the residual loss term as well as the boundary loss term both converge at an equal rate. Tuning of these hyperparameters is an adaptive process which takes place repeatedly after a set amount of iterations, $n = 1,...,S$ , and each can be calculated as followed:
 
 $$
-\begin{equation}
 \lambda_{b} = \frac{\sum_{i=1}^{N_{r}+N_{b}}\lambda_{i}(n)}{\sum_{i=1}^{N_{b}}\lambda_{i}^{uu}}
-\end{equation}
 $$
 
 $$
-\begin{equation}
 \lambda_{r} = \frac{\sum_{i=1}^{N_{r}+N_{b}}\lambda_{i}(n)}{\sum_{i=1}^{N_{r}}\lambda_{i}^{rr}}
-\end{equation}
 $$
 
 The calculated hyperparameter values are then thus used to calculate the modified total loss function. And the calculated loss is then, in its turn, used to calculate the new the parameter values, $\theta_{n+1}$, using stochastic gradient descent:
