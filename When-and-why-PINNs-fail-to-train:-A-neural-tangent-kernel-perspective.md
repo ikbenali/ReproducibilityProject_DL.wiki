@@ -75,6 +75,7 @@ The Neural Tangent Kernel (NTK) Theory has been presented in the original work[^
 The original work provided the prove that the evolution of a neural network can be described by a kernel, the neural tangent kernel (NTK). As the neural network is random initialized, this NTK will also be random. As the network goes to the infinite-width, this NTK stays *constant* during training. 
 
 The formulation of the NTK concerns the inner product of the network function gradient with respect to the parameters $\theta(t)$ at (training) time $t$.
+
 $$ 
 K_{t}(x,x') = \left\langle
 \frac{\partial \mathcal{F}(x,\theta(t))}{\partial \theta}, \frac{\partial \mathcal{F}(x,\theta(t))}{\partial \theta} \right\rangle 
@@ -116,18 +117,13 @@ $$
 
 ### PINN + NTK 
 
-Following the expression of the NTK in the previous section and the general form of PINN in section, the authors of the reproducibility paper have applied NTK theory to PINN. 
-
-Defining the data points $\{x_{b}^{i},g(x_{b}^{i})\}_{i=1}^{N_{b}}$ and $L[u](t)= L[u](x_{r}, \theta(t)) = \{L[u](x_{r}^{i},\theta(t))\}_{i=1}^{N_{r}}$. It can then be defined on how the solution $u(t)$ and $L[u](t)$ evolve during training by gradient descent, which is expressed as: 
+Following the expression of the NTK in the previous section and the general form of PINN in section, the authors of the reproducibility paper have applied NTK theory to PINN. The definition how the solution $u(t)$ and $L [u] (t)$ evolve during training by gradient descent, is expressed as: 
 
 $$ 
 \begin{bmatrix}
 \frac{du(x_{b},\theta(t))}{dt} \\
-\frac{dL[u](x_{b},\theta(t))}{dt}
-\end{bmatrix}
-=
--
-\underbrace{
+\frac{dL [u] (x_{b},\theta(t))}{dt}
+\end{bmatrix} = - \underbrace{
 \begin{bmatrix}
     \mathbf{K_{uu}(t)} & \mathbf{K_{ur}(t)} \\
     \mathbf{K_{ru}(t)} & \mathbf{K_{rr}(t)} 
@@ -193,22 +189,26 @@ Where $\lambda_{i}(t), \lambda_{i}^{uu}(t), \lambda_{i}^{rr}(t)$ denote the eige
 ## Poisson 1D Problem 
 
 The authors applied the Physics informed neural network (PINN) to a 1D poisson PDE equation, with the solution $u(x) = \sin(a\pi x)$ where $a$ denotes different frequency amplitudes. This problem is used as a *toy problem* to investigate the training of a PINN through a NTK theory lens. 
+
 $$
 \begin{align}
     u_{xx} &= f(x), \hspace{1cm} \forall x \in \Omega\\
     u(x)   &= g(x), \hspace{1cm} x \in \partial \Omega \\
 \end{align}
 $$
+
 Whereby $f(x)$ concerns a source term and $g(x)$ a boundary condition, with the following definitions: 
+
 $$
 \begin{align}
     f(x) &= -a^{2}\pi^{2}\sin(a\pi x), \hspace{0.5cm} x \in [0,1] \\
     g(x) &= 0, \hspace{0.5cm} x = 0,1
 \end{align}
 $$
+
 The use of different frequency amplitudes allows the investigation of the spectral bias of the PINN network and using different widths one can study the behavior of the NTK converging.
 Through using the model problem of this PDE problems the authors have found that the convergence rate of the $K_{rr}$ is much greater than $K_{uu}$ with the consequence that the PDE residual converges much faster than fitting the PDE boundary conditions, which may prevent that the network approximating the correct solutions. 
-This discrepency in convergence rate is one of the fundamental reasons as to why PINNs can often fail to train and yield accurate predictions and the authors have provided a practical technique to address this.
+This discrepancy in convergence rate is one of the fundamental reasons as to why PINNs can often fail to train and yield accurate predictions and the authors have provided a practical technique to address this.
 
 ### Adaptive training
 One of the main reasons why PINN's tend to fail, according to the authors, is due to a significant discrepancy in convergence rate. When some components converge with a different rate than others this may lead to either under or over fitting which will ultimately result in a poor model. One way to track the convergence rate of different components of the network is by analyzing the NTK matrix and in particular its eigenvalues. A higher value of the NTK's eigenvalues relate to a higher rate of change in the network's weights and is therefore equal to a higher convergence rate. While lower eigenvalues, on the other hand, close to zero, indicate that the network's weights don't change a lot anymore and that the network has more or less converged. 
@@ -240,17 +240,21 @@ $$
 \end{aligned}
 $$
 Here we can observe that changing the values of hyperparameters $\lambda_{b}$ and $\lambda_{r}$ also directly changes the eigenvalues of the NTK matrix $\tilde{\mathbf{K}}(t)$. So by introducing these two hyperparameters and tuning them, the rate of convergence can be controlled for each loss term individually. In order to prevent under or overfitting, they are tuned in such a way that both the residual loss term as well as the boundary loss term both converge at an equal rate. Tuning of these hyperparameters is an adaptive process which takes place repeatedly after a set amount of iterations, $n = 1,...,S$ , and each can be calculated as followed:
+
 $$
 \begin{equation}
 \lambda_{b} = \frac{\sum_{i=1}^{N_{r}+N_{b}}\lambda_{i}(n)}{\sum_{i=1}^{N_{b}}\lambda_{i}^{uu}}
 \end{equation}
 $$
+
 $$
 \begin{equation}
 \lambda_{r} = \frac{\sum_{i=1}^{N_{r}+N_{b}}\lambda_{i}(n)}{\sum_{i=1}^{N_{r}}\lambda_{i}^{rr}}
 \end{equation}
 $$
+
 The calculated hyperparameter values are then thus used to calculate the modified total loss function. And the calculated loss is then, in its turn, used to calculate the new the parameter values, $\theta_{n+1}$, using stochastic gradient descent:
+
 $$
 \theta_{n+1} = \theta_{n} - \eta \nabla_{\theta} \mathcal{L}(\theta_{n}) 
 $$
