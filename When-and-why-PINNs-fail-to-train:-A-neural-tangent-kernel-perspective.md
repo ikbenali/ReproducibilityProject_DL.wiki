@@ -121,18 +121,16 @@ matrices can expressed as following:
 * Need to reproduce fig 1 and fig 2 of the paper
 * What do these results mean
 
-
 ### Replication goals
-* Need to reproduce fig 1 and fig 2 of the paper in PyTorch. (Originals in Tensorflow)
-* Testing of a new PDE (Burger's equation)
-* Experimentation with ADAM (in addition to SGD)
+* Need to reproduce fig 1 and fig 2 of the paper in PyTorch. (Tensorflow used in the paper)
+    * Experimentation with a new PDE (Burger's equation)
+    * Optimizer experimentation with ADAM 
 
 * Reproduction of Figure 1 from the paper
     * Plot the eigenvalues of $K$, $K_{uu}$ and $K_{rr}$ at initialization ($n = 0$) for the 1D Poisson Equation $u(x) = sin(aπx)$ with a $width = 100$
     * The eigenvalues provide great insight into the NTK’s and its submatrices sensitivity w.r.t the
       change in the parameters. A low eigenvalue for K indicates a low change or response in the network 
       to changing parameters. 
-
 
 * Reproduction of the subfigures from Figure 2 from the paper
     1. The relative change of parameters $\theta$
