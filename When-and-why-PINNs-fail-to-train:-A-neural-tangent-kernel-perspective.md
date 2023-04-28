@@ -25,7 +25,7 @@ Partial Differential Equation (PDE) with the following general form:
 <p align="center"> $L[u](x, t) = f(x, t), ∀x ∈ Ω$ </p> 
 <p align="center"> $u(x, t) = g(x, t), t ∈ [0, T], x ∈ ∂Ω$ </p> 
 
-Where $L$ is a differential operator and $u(x)$ is the unknown solution with $x = (x1, x2, ..., xd)$ in bounded
+Where $L$ is a differential operator and $u(x)$ is the unknown solution with $x = (x_{1}, x_{2}, ..., x_{d})$ in bounded
 domain $Ω$. For time-dependent problems, time $t$ is considered as an additional coordinate $x$ and $Ω$
 denotes the spatio-temporal domain. The functions $f(x, t)$, $g(x, t)$ define the source/forcing function,
 boundary condition of the PDE respectively.
