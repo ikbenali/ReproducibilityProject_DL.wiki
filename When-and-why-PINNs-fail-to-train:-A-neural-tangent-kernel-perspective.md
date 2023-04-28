@@ -186,7 +186,7 @@ In order to analyze the network's behaviour using the NTK matrices, we also had 
 </p>
 
 
-The results in Figure 2 are consistent with Figure 1 from the paper in the sense that the same discrepancy is shown between $K_{uu}$ and $K_{rr}$.
+The results in Figure 2 are consistent with Figure 1 from the paper in the sense that the same discrepancy is shown between $K_{uu}$ and $K_{rr}$. The eigenvalues also converge to zero over the indices supporting the NTK theory for infinite-width limit.
 
 <p align="center">
   <img src="https://user-images.githubusercontent.com/49863088/235143933-920986ad-31ce-4511-950a-b7f44807f3e5.png" width="1000" alt="Reproduction of Figure 2 (a) and (b) of the paper"/>
