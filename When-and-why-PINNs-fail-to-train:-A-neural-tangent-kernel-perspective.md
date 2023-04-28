@@ -492,17 +492,22 @@ In this section some results of how the adaption algorithm adjusted the training
 
 #### Result 1
 ![Poisson1D_Epoch=10000_Optimizer=SGD_adapted_neurons_plot_1D](https://user-images.githubusercontent.com/17042562/235224215-6fcd6249-5582-4743-980d-f5ea48597488.png)
+*Figure 10: PINN with adaptation algorithm for different frequency amplitudes*
 
 ![Poisson1D_Epoch=10000_Optimizer=SGD_adapted_neurons_plot_convergence_rate](https://user-images.githubusercontent.com/17042562/235224235-d05892da-6b5f-4fd1-a8f1-2ca3b37f42c1.png)
+*Figure 11: PINN convergence rates*
 
 #### Result 2
 ![Poisson1D_Epoch=10000_Optimizer=SGD_adapted_width_plot_1D](https://user-images.githubusercontent.com/17042562/235224436-94ad54e2-0fd9-4783-a118-bd8a7004baaf.png)
+*Figure 12: PINN with adaption algorithm for different widths*
 
 ![Poisson1D_Epoch=10000_Optimizer=SGD_adapted_width_plot_convergence_rate](https://user-images.githubusercontent.com/17042562/235224449-cc933559-775f-4032-817d-c6a4ae348ba0.png)
+*Figure 13: PINN convergence rate*
 
 ![Poisson1D_Epoch=10000_Optimizer=SGD_adapted_width_plot_NTK_change](https://user-images.githubusercontent.com/17042562/235224496-f48c899f-463a-4015-98bc-68e69a48ca4f.png)
+*Figure 14: PINN NTK K convergence*
 
-It can be seen that the algorithm works properly and adjusts to utilize the information gained through the NTK kernel
+It can be seen that the algorithm works properly and adjusts to utilize the information gained through the NTK kernel. 
 
 * [1] When and why PINNs fail to train: A neural tangent kernel perspective https://arxiv.org/abs/2007.14527
 * [2] Solving Partial Differential Equations Using Deep Learning and Physical Constraints https://www.mdpi.com/2076-3417/10/17/5917#
