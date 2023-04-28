@@ -1,102 +1,122 @@
-# CS4240: Reproducibility project - When and why PINNs fail to train: A neural tangent kernel perspective
 
-Group 94 
-<p>Ali Ul Haq - 4621271</p>
-<p>Ryan Moesman - 4233212</p>  
-<p>Patrik Ahola - 5851769</p>
+This wiki concerns the report of the reproducibility project of the paper for the course CS4240: Deep Learning.
+By:
+* Patrik Ahola - 5851769
+* Ali Ul Haq - 4621271
+* Ryan Moesman - 4233212
+
+The chosen paper for this project is: *When and why PINNs fail to train: A neural tangent kernel perspective* by authors[Sifan Wang, Xinling Yu, Paris Perdikaris]:  https://arxiv.org/abs/2007.14527 . Whereby figure 1 and figure 2 are the main results that need to reproduced. The implementation of the result presented in this report have been done using the Pytorch framework.
 
 ## Introduction
 Physics-informed Neural Network (PINN) concerns the application of neural networks that are trained
 to solve partial differential equations as a supervised learning task and respecting the law of physics
 defined by the PDE and its conditions. Much application and research has been done with empirical
+defined by the PDE and its conditions [1]. Much application and research has been done with empirical
 success, but not much research has been done to investigate of how these constrained neural networks
 behave during training and why such models sometimes fail to train at all. The paper chosen for
-the reproducibility project investigates the reason as to why Physics-informed neural networks have a
+the reproducibility project investigates the reason as to why Physics informed neural network have a
 difficulty to train through the lens of Neural Tangent Kernel (NTK) theory. In this reproducibility plan
 reference to this paper will be made as the authors of this paper. All information found is referenced
 or otherwise attributed to the paper itself.
-
-## Background Theory/Understanding
-
-<p align="center">
-  <img src="https://user-images.githubusercontent.com/49863088/234296670-148c0f39-8877-471a-a701-5faf95cbc138.png" width="1000" alt="PINN architecture"/>
-  <br>
-  <i><b>Figure 1:</b> PINN architecture<sup><a href="#ref1">[1]</a></sup></i>
-</p>
-
-A PINN, shown in Figure 1, learns to approximate the solution $u(x)$ by a (deep) Neural Network (NN)
-$N(x, t, θ)$ with parameters $θ$, which is a collection of all parameters in the network, for a non-linear
-Partial Differential Equation (PDE) with the following general form:
-
-<p align="center"> $L[u](x, t) = f(x, t), ∀x ∈ Ω$ </p> 
-<p align="center"> $u(x, t) = g(x, t), t ∈ [0, T], x ∈ ∂Ω$ </p> 
-
-Where $L$ is a differential operator and $u(x)$ is the unknown solution with $x = (x_{1}, x_{2}, ..., x_{d})$ in bounded
-domain $Ω$. For time-dependent problems, time $t$ is considered as an additional coordinate $x$ and $Ω$
-denotes the spatio-temporal domain. The functions $f(x, t)$, $g(x, t)$ define the source/forcing function,
-boundary condition of the PDE respectively.
-The training of the network $N(x, t, θ)$, is a supervised learning process through an adaption of its
-parameters $θ$ with respect to the the physical laws of the PDE. These physical laws are incorporated
-as a composite loss function as shown by:
-
-<p align="center"> $L(θ) = L_{r}(θ) + L_{b}(θ)$ </p>
-
-Where $L_{r}$ denotes the loss of PDE residual and $L_{b}$ denotes the loss w.r.t. to the boundary
-condition.
-
-The Neural Tangent Kernel (NTK) Theory has been presented in the original work [2]. A
-fully connected neural network was studied in the infinite-width limit, as a network function $F(x, θ)$, that maps an input vector $x$ to a
-3 output vector $y = F(x, θ)$ with $θ$ being a parameter vector of the NN. During training it has
-been shown that the dynamics or evolution of $F(x, θ)$ can be described as a kernel, which is random
-at initialization and varies during training, but in the infinite-width limit it converges to an explicit
-limiting kernel, the Neural Tangent Kernel, staying constant during training. 
-
-The formulation of the NTK concerns the inner product of the network function gradient with respect
-to the parameters $θ(t)$ at (training) time t.
-
-<p align="center"> $K_{t}(x,x') = \left\langle \frac{\partial \mathcal{F}(x,\theta(t))}{\partial \theta}, \frac{\partial \mathcal{F}(x,\theta(t))}{\partial \theta} \right\rangle$ </p>
-
-$L_{U}$
-Following the expression of the NTK and the general form of PINN, the authors of the paper have applied NTK theory to PINN. Defining the data points 
-
-```math
-\{x_{b}^{i}, g(x_{b}^{i})\}_{i=1}^{N_{b}}
-```
-and 
-
-```math 
-L[u](t) = L[u](x_{r}, \theta(t)) = \{L[u](x_{r}^{i},\theta(t))\}_{i=1}^{N_{r}} 
-```
-
-It can then be defined on how the solution $u(t)$ and
-$L\[u](t)$ evolve during training by gradient descent, which is expressed as:
+behave during training and why such models sometimes fail to train at all. The paper  investigates the reason as to why Physics informed neural network have a difficulty to train through the lens of Neural Tangent Kernel (NTK) theory. 
+This report presents the implementation and results produced for the toy problem, *Poisson 1D* equation from the NTK perspective, but also observe how training behaves using a different optimizer, Adam. Moreover, to provide insight on whether the NTK theory is applicable on other PDE problems. The Viscous Burger 1D PDE is also analysed.
 
 
-```math
+## Background Theory 
+
+### PINN
+
+![Figure 1: PINN](https://pub.mdpi-res.com/applsci/applsci-10-05917/article_deploy/html/images/applsci-10-05917-g002.png)
+***Figure 1:** PINN architecture schematic for solving diffusion equation[^1 ]*
+
+The schematic shown in Figure 1 is an example of a PINN network that learns to approximate the solution $u(x, t)$ by a (deep) Neural network (NN) $\mathcal{N}(\mathbf{x,t};\mathbf{\theta})$ with parameters $\mathbf{\theta}$, which is a collection of all parameters in the network (weights & biases), for a (non-linear) Partial Differential Equation (PDE), for example, the following form[^2][^3] :
+
+$$
+\begin{align}
+L[u](x,t) &= f(x,t), \hspace{1cm} \forall x \in \Omega \\
+u(x,t) &= g(x,t), \hspace{1.3cm} t \in [0,T], \hspace{1cm} x\in \partial\Omega
+\end{align}
+$$
+
+Where $L$ is the differential operator and $u(x,t)$ is the unknown solution with $x=(x_{1}, x_{2}, ... x_{d})$ in bounded domain $\Omega$. For non-stationairy problems, time $t$ is considered as an additional coordinate of $x$,  with thus $\Omega$ being the spatio-temporal domain. 
+The functions $f(x,t), g(x,t)$ define the source/forcing function and boundary condition of the PDE respectively. 
+
+The training of  $\mathcal{N}(\mathbf{x,t};\mathbf{\theta})$, is a supervised learning process through an adaption of its parameters $\theta$ with respect to the physical laws of the PDE. These physical laws are incorporated as a composite loss function as shown by the equation below:
+$$ \mathcal{L}(\theta) = \mathcal{L}_{r}(\theta) + \mathcal{L}_{b}(\theta) $$
+Where $\mathcal{L}_{r}$ denotes the loss of PDE residual, $\mathcal{L}_{r}$ denotes the loss of w.r.t. to the boundary condition. These losses are formulated as following:
+$$r(\mathbf{x, \theta})   = L[\hat{u}](x, t, \theta) - f(x, t) $$
+$$
+\begin{align}
+\mathcal{L}_{r}(\theta) &= \frac{1}{2}\sum_{i=1}^{N_{r}} |r(x_{r}^{i}, t, \theta)|^{2} \\
+    \mathcal{L}_{b}(\theta) &= \frac{1}{2}\sum_{i=1}^{N_{b}} |\hat{u}(x_{b}^{i}, t, \theta) - g(x_{b}^{i}, t)|^2 
+\end{align}
+$$
+Here $\hat{u}(x)$ is the prediction by the PINN and $N_{r}$, $N_{b}$  denote the batch sizes for the training data, which can be randomly sampled at each iteration of a gradient descent algorithm, such as:
+$$ 
+\theta_{n+1} = \theta_{n} - \eta \nabla_{\theta} \mathcal{L}(\theta_{n}) 
+$$
+Here, $\theta_{n}$ are the parameters at step $n$ and are adjusted based on the gradient of the loss function with $\eta$ being the learning step that determines the magnitude at which the weights will be adjusted. 
+
+### NTK
+The Neural Tangent Kernel (NTK) Theory has been presented in the original work [^3] whereby a fully conected neural network was studied in the infinite-width limit. Whereby a neural network that is random initiliased will be equivalent to a Gaussian Process in the inifite-width limit, thus connecting them to kernel methods. Figure 1 illustrates such a behaviour.
+
+![Figure](https://1.bp.blogspot.com/-m-_0Upoo_SA/XmvRoCmOKfI/AAAAAAAAFfI/V4yfx8WDBvgaAYdyaD2C8ZblkxNKCvcrwCLcBGAsYHQ/s640/1_640_50fps_FINAL_VERSION.gif)
+*Figure 2: Inifinte-width limit [^2]*
+
+The original work provided the prove that the evolution of a neural network can be described by a kernel, the neural tangent kernel (NTK). As the neural network is random initiliased, this NTK will also be random. As the network goes to the infinite-width, this NTK stays *constant* during training. 
+
+The formulation of the NTK concerns the inner product of the network function gradient with respect to the parameters $\theta(t)$ at (training) time $t$.
+$$ K_{t}(x,x') = \left\langle
+ \frac{\partial \mathcal{F}(x,\theta(t))}{\partial \theta}, \frac{\partial \mathcal{F}(x,\theta(t))}{\partial \theta} \right\rangle $$
+Here $x$ and $x'$ are two different input vectors. This kernel convergences to a deterministic kernel $\Theta^{L}(x,x')$ at random initialization as the width of hidden layer(s) (L) goes to infinity. 
+
+The NTK can intuitively be found through the gradient descent dynamics as defined in [^3] by taking a infinitesimally small learning rate and substituting a simple loss function, one can write the evolution of the parameters over time yielding the following expression. This gradient descent dynamics equation can be seen as a gradient flow ordinairy differential equation (ODE). 
+For a network $\mathcal{N}(x;\theta)$
+
+1.  Taking the derivative w.r.t. time $t$ the evolution of the network $\mathcal{N}$ can be determined using the chain rule
+$$
+\dot{\mathcal{F}}(x,\theta_t) = \nabla_{\theta} \mathcal{F}(x,\theta(t)) \dot\theta_t
+$$
+2. As per the gradient descent, take infinitesimally learning rate and rewrite to find gradient descent dynamics, w.r.t. data pair $(x, x')$: 
+$$
+\begin{align}
+\underset{\eta \rightarrow 0}{lim} \frac{\theta_{n+1} - \theta_{n}}{\eta} &= -\nabla_{\theta}\mathcal{L}(\theta) \\
+\dot \theta_{t}   &=  -\nabla_{\theta} (\frac{1}{2} | \mathbf{\mathcal{F}(x,\theta_{t})} - \mathbf{\overline{y}}|^{2}) \\
+&= -\nabla_{\theta} \mathbf{\mathcal{F}(x',\theta)} (\mathbf{\mathcal{F}(x',\theta)} - \mathbf{\overline{y}})
+\end{align}        
+$$
+3. Express the evolution of model predictions over time with:
+$$\dot{\mathcal{F}}(x,\theta_t) =  -\underbrace{\nabla_{\theta} \mathbf{\mathcal{F}(x,\theta)} \nabla_{\theta} \mathbf{\mathcal{F}(x',\theta)}}_{\text{Neural Tangent Kernel}}
+        (\mathbf{\mathcal{F}(x',\theta)} - \mathbf{\overline{y}})$$
+This results in the NTK expression :
+
+$$
+\mathbf{K(x,x')} = \nabla_{\theta} \mathbf{\mathcal{F}(x,\theta)} \nabla_{\theta} \mathbf{\mathcal{F}(x',\theta)}
+$$
+### PINN + NTK 
+
+Following the expression of the NTK in the previous section and the general form of PINN in section, the authors of the reproducibility paper have applied NTK theory to PINN. Defining the data points $\{x_{b}^{i}, g(x_{b}^{i})\}_{i=1}^{N_{b}}$ and $L[u](t)= L[u](x_{r}, \theta(t)) = \{L[u](x_{r}^{i},\theta(t))\}_{i=1}^{N_{r}}$. It can then be defined on how the solution $u(t)$ and $L[u](t)$ evolve during training by gradient descent, which is expressed as: 
+
+$$ 
 \begin{bmatrix}
 \frac{du(x_{b},\theta(t))}{dt} \\
 \frac{dL[u](x_{b},\theta(t))}{dt}
-\end{bmatrix} = -
-
+\end{bmatrix}
+=
+-
 \underbrace{
 \begin{bmatrix}
     \mathbf{K_{uu}(t)} & \mathbf{K_{ur}(t)} \\
     \mathbf{K_{ru}(t)} & \mathbf{K_{rr}(t)} 
 \end{bmatrix}}_{\mathbf{K(t)}}
-
 \begin{bmatrix}
     \hat{u}(\mathbf{x_{b}, \theta(t)})    - g(\mathbf{x_{b}}) \\
     L[\hat{u}](\mathbf{x_{r}, \theta(t)}) - f(\mathbf{x_{r}})
 \end{bmatrix}
-```
+$$
+ As is evident from the NTK matrix $\mathbf{K(t)}$ above, there are multiple sub matrices (\textit{sub kernels}), $\mathbf{K_{uu}, K_{ur}, K_{rr}}$ in the NTK, for which each kernel can be related to convergence of the respective losses. The full matrix, $\mathbf{K}$ can is used as an indicator of the overall loss. Each $(i,j)$-th entry of the matrices can expressed as following:
 
-As is evident from the NTK matrix $K(t)$ above, there are multiple sub matrices (sub kernels),
-$Kuu$, $Kur$, $Krr$ in the NTK, for which each kernel can be related to convergence of the respective
-losses. The full matrix, K can is used as an indicator of the overall loss. Each (i, j)-th entry of the
-matrices can expressed as following:
-
-```math
-\begin{align}
+$$
 \begin{split}
   (K_{uu})_{ij}(t) &= 
   \left\langle \frac{d\hat{u}(x_{b}^{i}, \theta(t) )}{d\theta}, \frac{d\hat{u}(x_{b}^{j}, \theta(t) )}{d\theta} \right\rangle \\
@@ -105,12 +125,111 @@ matrices can expressed as following:
   (K_{rr})_{ij}(t) &= 
   \left\langle \frac{dL[\hat{u}](x_{r}^{i}, \theta(t) )}{d\theta}, \frac{dL[\hat{u}](x_{r}^{j}, \theta(t) )}{d\theta} \right\rangle 
 \end{split}
-\end{align}
-```
-                                                 
-* PINN + NTK theory, very short and brief. Just put main equations and figures and that's it
+$$
+One can also simplify the expression of this matrix as Jacobian matrices of $u(t)$ and $L$ with respect to $\theta$, resulting in the following expressions[^4] :
 
-## Paper reprodruction
+$$
+\begin{align}
+\begin{split}
+    \mathbf{J_{u}}  &= \frac{d\hat{u}(x_{b}, \theta(t) )}{d\theta}, \hspace{2cm} \mathbf{J_{r}}  = \frac{dL[\hat{u}](x_{r}, \theta(t) )}{d\theta}  \\ 
+    \mathbf{K_{uu}} &= \mathbf{J}_{u}(t)\mathbf{J}_{u'}^{T}(t), \hspace{2cm} \mathbf{K_{rr}} = \mathbf{J}_{r}(t)\mathbf{J}_{r'}^{T}(t) \\ 
+\end{split}
+\end{align}
+$$
+Resulting in the NTK described as:
+$$
+    \mathbf{K(t)}   = 
+    \begin{bmatrix}
+        \mathbf{J}_{u}(t) \\
+        \mathbf{J}_{r}(t)
+    \end{bmatrix}
+    \begin{bmatrix}
+        \mathbf{J}_{u}^{T}(t) & \mathbf{J}_{r}^{T}(t)
+    \end{bmatrix}
+$$
+
+The authors utilized the NTK to investigate on whether PINNs are spectrally biased. The term "spectral bias" concerns the characteristic of a neural network to learn a low frequency function of a problem primarily and not a high frequency frequency and its components. Low frequency function is a function that vary globally, but without local fluctuations. This investigation was done by using the property of the NTK not changing during training, leading to an expression where the NTK matrix can be decomposes w.r.t. to its eigenvalues through, which the decrease of absolute training error can be characterized. 
+One particular finding is that the components of the target function corresponding to kernel eigenvalues with larger values will be learned faster. As the eigenvalues of the NTK of PINNs decay rapidly, the convergence with respect to high-frequency components of the target function will be slowed down considerably. 
+
+This results in the finding that one can define the eigenvalues of the NTK through the expression of Equation \ref{eq:NTK_short_form} and by using the positive-definiteness property of the NTK:
+
+$$\begin{align}
+    \begin{split}
+        \sum_{i=1}^{N_{b} + N_{r}} \lambda_{i}(t) &= Tr(\mathbf{K(t)}) = Tr(\mathbf{J}_{u}^{T}(t)\mathbf{J}_{u}(t) + \mathbf{J}_{r}^{T}(t)\mathbf{J}_{r}(t)) \\ 
+        &= Tr(\mathbf{J}_{u}^{T}(t)\mathbf{J}_{u}(t))  + Tr(\mathbf{J}_{r}^{T}(t)\mathbf{J}_{r}(t)) \\ 
+        &= \sum_{i=1}^{N_{b}} \lambda_{i}^{uu}(t) + \sum_{i=1}^{N_{r}} \lambda_{i}^{rr}(t)
+    \end{split}
+\end{align}
+$$
+Where $\lambda_{i}(t), \lambda_{i}^{uu}(t), \lambda_{i}^{rr}(t)$ denote the eigenvalues of $\mathbf{K}(t)$, $\mathbf{K_{uu}}(t)$, $\mathbf{K_{rr}}(t)$. 
+
+## Poisson 1D Problem 
+
+The authors applied the Physics informed neural network (PINN) to a 1D poisson PDE equation, with the solution $u(x) = \sin(a\pi x)$ where $a$ denotes different frequency amplitudes. This problem is used as a *toy problem* to investigate the training of a PINN through a NTK theory lens. 
+$$
+\begin{align}
+    u_{xx} &= f(x), \hspace{1cm} \forall x \in \Omega\\
+    u(x)   &= g(x), \hspace{1cm} x \in \partial \Omega \\
+\end{align}
+$$
+Whereby $f(x)$ concerns a source term and $g(x)$ a boundary condition, with the following definitions: 
+$$
+\begin{align}
+    f(x) &= -a^{2}\pi^{2}\sin(a\pi x), \hspace{0.5cm} x \in [0,1] \\
+    g(x) &= 0, \hspace{0.5cm} x = 0,1
+\end{align}
+$$
+The use of different frequency amplitudes allows the investigation of the spectral bias of the PINN network and using different widths one can study the behavior of the NTK converging.
+Through using the model problem of this PDE problems the authors have found that the convergence rate of the $K_{rr}$ is much greater than $K_{uu}$ with the consequence that the PDE residual converges much faster than fitting the PDE boundary conditions, which may prevent that the network approximating the correct solutions. 
+This discrepency in convergence rate is one of the fundamental reasons as to why PINNs can often fail to train and yield accurate predictions and the authors have provided a practical technique to address this.
+
+### Adaptive training
+One of the main reasons why PINN's tend to fail, according to the authors, is due to a significant discrepancy in convergence rate. When some components converge with a different rate than others this may lead to either under or over fitting which will ultimately result in a poor model. One way to track the convergence rate of different components of the network is by analyzing the NTK matrix and in particular its eigenvalues. A higher value of the NTK's eigenvalues relate to a higher rate of change in the network's weights and is therefore equal to a higher convergence rate. While lower eigenvalues, on the other hand, close to zero, indicate that the network's weights don't change a lot anymore and that the network has more or less converged. 
+The authors utilized this information and proposed a novel training strategy which involves modifying the NTK eigenvalues to remove the discrepancy in convergence and improve the accuracy of the model during training. To do this they added two tunable hyper-parameters, $\lambda_{b}$ and $\lambda_{r}$, to the loss function, giving:
+$$
+\begin{equation}
+\mathcal{L}(\theta) = \lambda_{b}\mathcal{L}_{b}(\theta)+\lambda_{r}\mathcal{L}_{r}(\theta)
+\end{equation}
+$$
+Which corresponds to the following dynamics of outputs $u(x, \theta(t))$ and $\mathcal{L}u(x, \theta(t))$:
+$$
+\begin{aligned}
+\begin{bmatrix}\frac{du(x_{b},\theta(t))}{dt} \\\frac{d\mathcal{L}[u](x_{r},\theta(t))}{dt}\end{bmatrix}
+& = -
+\begin{bmatrix}
+    \mathbf{\lambda_{b}K_{uu}(t)} & \mathbf{\lambda_{r}K_{ur}(t)} \\
+    \mathbf{\lambda_{b}K_{ru}(t)} & \mathbf{\lambda_{r}K_{rr}(t)} 
+\end{bmatrix}\cdot
+\begin{bmatrix}
+    \hat{u}(\mathbf{x_{b}, \theta(t)})    - g(\mathbf{x_{b}}) \\
+    \mathcal{L}[\hat{u}](\mathbf{x_{r}, \theta(t)}) - f(\mathbf{x_{r}})
+\end{bmatrix}\\
+& =
+\tilde{\mathbf{K}}(t)\cdot
+\begin{bmatrix}
+    \hat{u}(\mathbf{x_{b}, \theta(t)})    - g(\mathbf{x_{b}}) \\
+    \mathcal{L}[\hat{u}](\mathbf{x_{r}, \theta(t)}) - f(\mathbf{x_{r}})
+\end{bmatrix}
+\end{aligned}
+$$
+Here we can observe that changing the values of hyperparameters $\lambda_{b}$ and $\lambda_{r}$ also directly changes the eigenvalues of the NTK matrix $\tilde{\mathbf{K}}(t)$. So by introducing these two hyperparameters and tuning them, the rate of convergence can be controlled for each loss term individually. In order to prevent under or overfitting, they are tuned in such a way that both the residual loss term as well as the boundary loss term both converge at an equal rate. Tuning of these hyperparameters is an adaptive process which takes place repeatedly after a set amount of iterations, $n = 1,...,S$ , and each can be calculated as followed:
+$$
+\begin{equation}
+\lambda_{b} = \frac{\sum_{i=1}^{N_{r}+N_{b}}\lambda_{i}(n)}{\sum_{i=1}^{N_{b}}\lambda_{i}^{uu}}
+\end{equation}
+$$
+$$
+\begin{equation}
+\lambda_{r} = \frac{\sum_{i=1}^{N_{r}+N_{b}}\lambda_{i}(n)}{\sum_{i=1}^{N_{r}}\lambda_{i}^{rr}}
+\end{equation}
+$$
+The calculated hyperparameter values are then thus used to calculate the modified total loss function. And the calculated loss is then, in its turn, used to calculate the new the parameter values, $\theta_{n+1}$, using stochastic gradient descent:
+$$
+\theta_{n+1} = \theta_{n} - \eta \nabla_{\theta} \mathcal{L}(\theta_{n}) 
+$$
+
+
+## Paper reproduction
 ### Reproducibility goals
 In our project, we strive to replicate the following outcomes from the target paper:
 #### Primary
