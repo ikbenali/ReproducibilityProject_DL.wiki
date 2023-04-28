@@ -222,6 +222,12 @@ An interesting question that arises is how a different optimization strategy aff
   <i><b>Figure 4:</b> 4K Mountains Wallpaper<sup><a href="#ref1">[1]</a></sup></i>
 </p>
 
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/49863088/235155286-422cbb70-6603-4724-82eb-34451d8601c5.png" width="1000" alt="4K Mountains Wallpaper"/>
+  <br>
+  <i><b>Figure 4:</b> 4K Mountains Wallpaper<sup><a href="#ref1">[1]</a></sup></i>
+</p>
+
 
 
 ### Burgers' equation
