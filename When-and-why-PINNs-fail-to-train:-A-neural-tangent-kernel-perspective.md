@@ -126,7 +126,16 @@ In our project, we strive to replicate the following outcomes from the target pa
 
 ### Implementation
 #### Setup
-We began by importing the necessary packages, including PyTorch, which we utilized in creating the PINN. Additionally, we implemented the forcing and boundary functions for the 1D Poisson equation, as defined in the article, using the following Python code block: 
+We began by importing the necessary packages, including PyTorch, which we utilized in creating the PINN. Additionally, we implemented the forcing and boundary functions for the 1D Poisson equation, as defined in the article,
+```math
+\begin{align}
+\begin{split}
+f(x) &= -a^(2)*&\pi$sin(a$\pi$x), \\
+g(x) &= 0, x=0,1.
+\end{split}
+\end{align}
+```
+using the following Python code block: 
 ```python
 # Forcing function
 def f_x(a, x):
