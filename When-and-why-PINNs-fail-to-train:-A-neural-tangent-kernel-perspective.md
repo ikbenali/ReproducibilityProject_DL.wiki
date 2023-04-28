@@ -198,7 +198,7 @@ In order to analyze the network's behaviour using the NTK matrices, we also had 
 <p align="center">
   <img src="https://user-images.githubusercontent.com/49863088/235144050-2eaa3ea7-7c49-46f3-a721-b26a575f33a3.png" width="50%" alt="4K Mountains Wallpaper"/>
   <br>
-  <i>Fig.1 - 4K Mountains Wallpaper<sup><a href="#ref1">[1]</a></sup></i>
+  <i><b>Figure 4:</b> 4K Mountains Wallpaper<sup><a href="#ref1">[1]</a></sup></i>
 </p>
 
 
