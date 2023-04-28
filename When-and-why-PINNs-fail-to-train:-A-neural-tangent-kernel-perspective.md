@@ -108,21 +108,22 @@ matrices can expressed as following:
 ## Reproducibility goals
 In our project, we strive to replicate the following outcomes from the target paper:
 ### Replication goals
+## Reproducibility goals
+In our project, we strive to replicate the following outcomes from the target paper:
+### Replication goals
 * Recreate Figure 1 and Figure 2 from the paper using PyTorch (original paper used TensorFlow)
-    * Experiment with a new PDE (Burgers' equation)
-    * Investigate the performance of the ADAM optimizer
-
-* Reproduce Figure 1 from the paper
-    * Plot the eigenvalues of $K$, $K_{uu}$ and $K_{rr}$ at initialization ($n = 0$) for the 1D Poisson Equation $u(x) = sin(aπx)$ with a $width = 100$
-    * The eigenvalues provide great insight into the NTK’s and its submatrices sensitivity w.r.t the
-      change in the parameters. A low eigenvalue for K indicates a low change or response in the network 
-      to changing parameters. 
-
-* Reproduce the subfigures from Figure 2 of the paper
-    1. The relative change of parameters $\theta$
-    2. The relative change of the NTK $K$ over the iterations for the three layer widths = $10$, $100$ and $500$
-    3. The eigenvalue of the NTK at initialization for $width = 500$ at initialization $(n = 0)$ and at the end of training $(n = 10 000)$
-    * These results give insight to the behavior of the NN as the width increases and aims to support the NTK theory for the infinite width limit.
+    * Reproduce Figure 1 from the paper
+         * Plot the eigenvalues of $K$, $K_{uu}$ and $K_{rr}$ at initialization ($n = 0$) for the 1D Poisson Equation $u(x) = sin(aπx)$ with a $width = 100$
+         * The eigenvalues provide great insight into the NTK’s and its submatrices sensitivity w.r.t the
+         change in the parameters. A low eigenvalue for K indicates a low change or response in the network 
+         to changing parameters. 
+    * Reproduce the subfigures from Figure 2 of the paper
+         * The relative change of parameters $\theta$
+         * The relative change of the NTK $K$ over the iterations for the three layer widths = $10$, $100$ and $500$
+         * The eigenvalue of the NTK at initialization for $width = 500$ at initialization $(n = 0)$ and at the end of training $(n = 10 000)$
+         * These results give insight to the behavior of the NN as the width increases and aims to support the NTK theory for the infinite width         limit.
+* Experiment with a new PDE (Burgers' equation)
+* Investigate the performance of the ADAM optimizer
 
 
 ### Implementation
