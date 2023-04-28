@@ -113,10 +113,7 @@ In our project, we strive to replicate the following outcomes from the target pa
 ### Replication goals
 * Recreate Figure 1 and Figure 2 from the paper using PyTorch (original paper used TensorFlow)
     * Reproduce the subfigures from Figure 1 of the paper
-         * Plot the eigenvalues of $K$, $K_{uu}$ and $K_{rr}$ at initialization ($n = 0$) for the 1D Poisson Equation $u(x) = sin(aπx)$ with a $width = 100$
-         * The eigenvalues provide great insight into the NTK’s and its submatrices sensitivity w.r.t the
-         change in the parameters. A low eigenvalue for K indicates a low change or response in the network 
-         to changing parameters. 
+         * These subfigures display the eigenvalues of $K$, $K_{uu}$, and $K_{rr}$ at initialization ($n = 0$) for the 1D Poisson Equation $u(x) = sin(aπx)$ with different frequency component values of $a$ (1, 2, and 3) and a layer width of 100
     * Reproduce the subfigures from Figure 2 of the paper
          * The relative change of parameters $\theta$
          * The relative change of the NTK $K$ over the iterations for the three layer widths = $10$, $100$ and $500$
