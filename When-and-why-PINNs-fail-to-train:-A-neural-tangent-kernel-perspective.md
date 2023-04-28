@@ -377,14 +377,37 @@ uxx  = torch.autograd.grad(ux, x, grad_outputs=torch.ones_like(ux),  create_grap
 6. Update the parameter $\theta$ using gradient descent.
 
 ### 4.2.3 NTK
-We implemented the calculation of the Neural Tangent Kernel (NTK) using the following steps:
-1. Compute the Jacobian of the network output $\hat{u}^{b}$ and $\hat{u}^{r}_{xx}$ w.r.t. the weights.
-2. Compute the dot product of the Jacobians for each input pair of $x_{b}$ and $x_{r}$ to obtain $Kuu$, $Kur$ and $Krr$. 
+The computation of the NTK was done in the jacobian manner, where for each sample of the respective solution at boundary $\hat{u}(x_{b}$ and linear operator $L [\hat{u}] (x_{r} $, the jacobian w.r.t. the parameters $\theta$ was determined. Using the computation of the resp. sub-matrices the whole matrix can then be computed. This is done using the following python function 
 
-In order to analyze the network's behaviour using the NTK matrices, we also had to compute each NTK submatrix's eigenvalues.
+```python
+def compute_jacobian(self, x, grad_fn, residual_fn):
 
-* Two seperate codes, to cross-refernce results
-* 1 Person who verifies code and reads theory
+    device = self.device
+    dtype  = self.dtype
+
+    #### forward pass points with current parameters and compute gradients w.r.t points
+    y   = self.forward(x)
+    y_x = grad_fn(y, x)
+    
+    #### Compute LHS of PDE equation and set the rhs to zero
+    rhs = torch.zeros((x.shape[0],1), dtype=dtype, device=device).T
+    lhs = residual_fn(x.T, y_x, rhs).view(-1)
+    N   = lhs.shape[0]
+    I_N = torch.eye(N, dtype=dtype, device=device)
+
+    #### Compute the Jacobian
+    if N <= 1000:
+        flatten_grad = lambda col: torch.hstack([elem.detach().view(N,-1) for elem in col])
+        J_y = flatten_grad(torch.autograd.grad(lhs, self.parameters(), I_N, is_grads_batched=True))
+    else:
+        def compute_vjp(v):
+            row = torch.autograd.grad(lhs, self.parameters(), grad_outputs=v, retain_graph=True)
+            return row
+        J_y = torch.vmap(compute_vjp, chunk_size=500)(I_N)
+        J_y = torch.hstack([col.detach().view(N,-1) for col in J_y])
+
+    return J_y
+```
 
 ## Results
 <p align="center">
