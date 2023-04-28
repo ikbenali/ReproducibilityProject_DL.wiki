@@ -423,7 +423,11 @@ The results from Figures 3 and 4 show that the relative changes in the parameter
 ### Adam optimization
 An interesting question that arises is how a different optimization strategy affects the training dynamics of the PINN and its associated NTK. The study employed Stochastic Gradient Ddescent (SGD), yet optimization methods incorporating momentum and RMSprop, such as Adam, generally have a higher convergence rate and tend to lead to more optimal solutions [].  We implemented the Adam optimizer and compared its convergence rate with that of the vanilla SGD. The findings are illustrated in Figure ...
 
-
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/81443641/235205803-d2fa1f5a-4996-4dc2-88f8-12c83f3a807a.png" width="1000" alt="4K Mountains Wallpaper"/
+  <br>
+  <i><b>Figure 4:</b> 4K Mountains Wallpaper<sup><a href="#ref1">[1]</a></sup></i>
+</p>
 
 <p align="center">
   <img src="https://user-images.githubusercontent.com/49863088/235155081-26dc7100-6b8c-4f32-8116-0b869ef4c286.png" width="1000" alt="4K Mountains Wallpaper"/>
