@@ -6,10 +6,10 @@ to solve partial differential equations as a supervised learning task and respec
 defined by the PDE and its conditions. Much application and research has been done with empirical
 success, but not much research has been done to investigate of how these constrained neural networks
 behave during training and why such models sometimes fail to train at all. The paper chosen for
-the reproducibility project investigates the reason as to why Physics informed neural network have a
+the reproducibility project investigates the reason as to why Physics-informed neural networks have a
 difficulty to train through the lens of Neural Tangent Kernel (NTK) theory. In this reproducibility plan
 reference to this paper will be made as the authors of this paper. All information found is referenced
-or otherwised attributed to the paper itself.
+or otherwise attributed to the paper itself.
 
 ## Background Theory/Understanding
 
