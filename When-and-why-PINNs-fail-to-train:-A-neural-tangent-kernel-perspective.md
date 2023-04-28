@@ -481,7 +481,7 @@ An interesting question that arises is how a different optimization strategy aff
 <p align="center">
   <img src="https://user-images.githubusercontent.com/81443641/235205803-d2fa1f5a-4996-4dc2-88f8-12c83f3a807a.png" width="1000" alt="AdamvsSGD"/>
   <br>
-  <i> Figure 5: Comparison of SGD and Adam Optimizers: Figure (a) illustrates the variation in parameter adjustments for both optimizers throughout all iterations, Figure (b) displays the progression of loss values across all iterations, and Figure (c) demonstrates the convergence rate for boundary and residual terms corresponding to each optimizer </i>
+  <i> Figure 9: Comparison of SGD and Adam Optimizers: Figure (a) illustrates the variation in parameter adjustments for both optimizers throughout all iterations, Figure (b) displays the progression of loss values across all iterations, and Figure (c) demonstrates the convergence rate for boundary and residual terms corresponding to each optimizer </i>
 </p>
 
 We can observe from Figure 5(a,b) that the Adam optimizer exhibits a greater relative parameter change and reaches a more optimal solution with reduced loss. Additionally, the loss progression trajectory throughout all iterations appears smoother for the Adam optimizer in comparison to SGD. This observation is consistent with the common understanding that the Adam optimizer is better at avoiding unstable fluctuations near the minimum, which is not the case with SGD. Additionally, Figure 5(c) reveals that Adam has a higher convergence rate for both boundary and residual terms, indicating that for this optimization problem and specific learning rate, Adam may be a superior optimizer.
