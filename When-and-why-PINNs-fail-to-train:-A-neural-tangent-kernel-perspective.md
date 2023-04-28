@@ -1,5 +1,10 @@
 # CS4240: Reproducibility project - When and why PINNs fail to train: A neural tangent kernel perspective
 
+Group 94 
+<p>Ali Ul Haq - 4621271</p>
+<p>Ryan Moesman - 4233212</p>  
+<p>Patrik Ahola - 5851769</p>
+
 ## Introduction
 Physics-informed Neural Network (PINN) concerns the application of neural networks that are trained
 to solve partial differential equations as a supervised learning task and respecting the law of physics
