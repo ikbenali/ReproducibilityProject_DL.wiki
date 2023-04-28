@@ -190,9 +190,7 @@ In order to analyze the network's behaviour using the NTK matrices, we also had 
 ***Figure 3:** Reproduction of Figure 2 (a) and (b) of the paper[^1 ]*
 
 <img src="https://user-images.githubusercontent.com/49863088/235144050-2eaa3ea7-7c49-46f3-a721-b26a575f33a3.png" width="50%"/>
-***Figure 4:** Reproduction of Figure 2 (c) of the paper[^1 ]*
-
-
+<figcaption align = "left"><b>Fig.1 - 4K Mountains Wallpaper</b></figcaption>
 
 
 
