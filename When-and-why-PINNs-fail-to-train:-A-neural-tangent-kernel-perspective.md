@@ -462,8 +462,6 @@ We can observe from Figure 5(a,b) that the Adam optimizer exhibits a greater rel
   <i><b>Figure 4:</b> 4K Mountains Wallpaper<sup><a href="#ref1">[1]</a></sup></i>
 </p>
 
-We can observe from Figure 5(a,b) that the Adam optimizer exhibits a greater relative parameter change and reaches a more optimal solution with reduced loss. Additionally, the loss progression trajectory throughout all iterations appears smoother for the Adam optimizer in comparison to SGD. This observation is consistent with the common understanding that the Adam optimizer is better at avoiding unstable fluctuations near the minimum, which is not the case with SGD.
-
 ### Burgers' equation
 
 * Show results from experiments
