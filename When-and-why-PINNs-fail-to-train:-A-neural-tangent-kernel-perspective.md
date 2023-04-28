@@ -200,8 +200,7 @@ The results in Figure 2 are consistent with Figure 1 from the paper in the sense
 </p>
 
 
-The results from Figures 3 and 4 show that the relative changes in the parameters and the NTK clearly converges to zero as the width increases. Also, it is shown that the eigenvalues of the NTK stays almost exactly the
-same through the iterations, which is consistent with the findings of the original paper.
+The results from Figures 3 and 4 show that the relative changes in the parameters and the NTK clearly converges to zero as the width increases. Also, it is shown that the eigenvalues of the NTK at the start of the training get closer and closer to a constant Kernel as the width is increased. This supports the findings of the original paper and the NTK theory for the infinite-width limit.
 
 
 * Show reproduced results
