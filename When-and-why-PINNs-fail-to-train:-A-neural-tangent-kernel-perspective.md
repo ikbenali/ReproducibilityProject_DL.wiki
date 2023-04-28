@@ -476,7 +476,7 @@ The figures above show that for wider networks the parameters don't change as mu
 
 ## 6. Experimentation 
 ### 6.1 Adam optimization
-An interesting question that arises is how a different optimization strategy affects the training dynamics of the PINN and its associated NTK. The study employed Stochastic Gradient Ddescent (SGD), yet optimization methods incorporating momentum and RMSprop, such as Adam, generally have a higher convergence rate and tend to lead to more optimal solutions [].  We implemented the Adam optimizer and compared its convergence rate with that of the vanilla SGD. The findings are illustrated below in Figure 5. 
+An interesting question that arises is how a different optimization strategy affects the training dynamics of the PINN and its associated NTK. The study employed Stochastic Gradient Ddescent (SGD), yet optimization methods incorporating momentum and RMSprop, such as Adam, can in some have faster convergence rates and lead to more optimal solutions.  We implemented the Adam optimizer and compared its convergence rate with that of the vanilla SGD. The findings are illustrated below in Figure 5. 
 
 <p align="center">
   <img src="https://user-images.githubusercontent.com/81443641/235205803-d2fa1f5a-4996-4dc2-88f8-12c83f3a807a.png" width="1000" alt="AdamvsSGD"/>
@@ -484,7 +484,7 @@ An interesting question that arises is how a different optimization strategy aff
   <i><b>Figure 5:</b> Comparison of SGD and Adam Optimizers: Figure (a) illustrates the variation in parameter adjustments for both optimizers throughout all iterations, Figure (b) displays the progression of loss values across all iterations, and Figure (c) demonstrates the convergence rate for boundary and residual terms corresponding to each optimizer [Implementation #2]<sup><a href="#ref1">[1]</a></sup></i>
 </p>
 
-We can observe from Figure 5(a,b) that the Adam optimizer exhibits a greater relative parameter change and reaches a more optimal solution with reduced loss. Additionally, the loss progression trajectory throughout all iterations appears smoother for the Adam optimizer in comparison to SGD. This observation is consistent with the common understanding that the Adam optimizer is better at avoiding unstable fluctuations near the minimum, which is not the case with SGD. Additionally, Figure 5(c) shows that the convergence rate is higher for the Adam optimizer for both boundary and residual terms, which supports Adam's well-known property of achieving faster convergence than SGD.
+We can observe from Figure 5(a,b) that the Adam optimizer exhibits a greater relative parameter change and reaches a more optimal solution with reduced loss. Additionally, the loss progression trajectory throughout all iterations appears smoother for the Adam optimizer in comparison to SGD. This observation is consistent with the common understanding that the Adam optimizer is better at avoiding unstable fluctuations near the minimum, which is not the case with SGD. Additionally, Figure 5(c) reveals that Adam has a higher convergence rate for both boundary and residual terms, indicating that for this optimization problem and specific learning rate, Adam may be a superior optimizer.
 
 <p align="center">
   <img src="https://user-images.githubusercontent.com/49863088/235155081-26dc7100-6b8c-4f32-8116-0b869ef4c286.png" width="1000" alt="4K Mountains Wallpaper"/>
