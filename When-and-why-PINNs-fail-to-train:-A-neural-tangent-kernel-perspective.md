@@ -194,7 +194,7 @@ In order to analyze the network's behaviour using the NTK matrices, we also had 
 * Short dicussions of differences and findings
 * Is it a implementation gap or a theory gap?
 
-## Experimentation [Adam and Burger's Equation]
+## Experimentation [Adam and Burgers' Equation]
 ### Adam optimization
 ### Burgers' equation
 
