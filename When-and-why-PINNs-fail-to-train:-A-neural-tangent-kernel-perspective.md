@@ -17,18 +17,16 @@ The paper chosen for the reproducibility project investigates the reason as to w
 
 This report presents the implementation and results produced for the toy problem, *Poisson 1D* equation from the NTK perspective, but also observe how training behaves using a different optimizer, Adam. Moreover, to provide insight on whether the NTK theory is applicable on other PDE problems. The Viscous Burger 1D PDE is also analyzed.
 
-
 ## Background Theory 
 
 ### PINN
-
 <p align="center">
   <img src="https://pub.mdpi-res.com/applsci/applsci-10-05917/article_deploy/html/images/applsci-10-05917-g002.png" width="1000" alt="Reproduction of Figure 1 of the paper"/>
   <br>
-  <i><b>Figure 1:</b>PINN architecture schematic for solving diffusion equation<sup><a href="#ref1">[1]</a></sup></i>
+  <i><b>Figure 1: PINN architecture schematic [1]</i>
 </p>
 
-The schematic shown in Figure 1 is an example of a PINN network that learns to approximate the solution $u(x, t)$ by a (deep) Neural network (NN) $\mathcal{N}(\mathbf{x,t};\mathbf{\theta})$ with parameters $\mathbf{\theta}$, which is a collection of all parameters in the network (weights & biases), for a (non-linear) Partial Differential Equation (PDE), for example, the following form[^2][^3] :
+The schematic shown in Figure 1 is an example of a PINN network that learns to approximate the solution $u(x, t)$ by a (deep) Neural network (NN) $\mathcal{N}(\mathbf{x,t};\mathbf{\theta})$ with parameters $\mathbf{\theta}$, which is a collection of all parameters in the network (weights & biases), for a (non-linear) Partial Differential Equation (PDE), for example, the following form[2,3]:
 
 $$
 \begin{split}
@@ -402,4 +400,11 @@ An interesting question that arises is how a different optimization strategy aff
 
 ## Conclusion
 * Formal ending, can be very brief and short
+
+
+* [1] When and why PINNs fail to train: A neural tangent kernel perspective https://arxiv.org/abs/2007.14527
+* [2] Solving Partial Differential Equations Using Deep Learning and Physical Constraints https://www.mdpi.com/2076-3417/10/17/5917#
+* [3] Fast and Easy Infinitely Wide Networks with Neural Tangents https://ai.googleblog.com/2020/03/fast-and-easy-infinitely-wide-networks.html
+* [4] Physics Informed Deep Learning (Part I): Data-driven Solutions of Nonlinear Partial Differential Equations https://arxiv.org/abs/1711.10561
+* [5] Neural Tangent Kernel: Convergence and Generalization in Neural Networks https://arxiv.org/abs/1806.07572
 
