@@ -456,15 +456,27 @@ The figure above shows clear indication that the boundary layer convergence is l
 For result 2, the PINN was investigated for several width and the reproduced main result is shown in the figures below.
 
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/17042562/235219158-c0d08043-a5b7-4fa3-afa6-f7c0bff6a10c.png" width="1000" alt="NTK initial"/>
+  <img src="https://user-images.githubusercontent.com/17042562/235222822-88366a95-a545-4973-b8ee-cdc60d5af616.png" width="1000" alt="NTK initial"/>
   <br>
   <i> Figure 6: Parameter and NTK difference over training time</i>
 </p>
 
-The results from Figures 3 and 4 show that the relative changes in the parameters and the NTK clearly converges to zero as the width increases. Also, it is shown that the eigenvalues of the NTK at the start of the training get closer and closer to a constant Kernel as the width is increased. This supports the findings of the original paper and the NTK theory for the infinite-width limit stating that at this limit the NTK converges to a limiting kernel which is constant throughout the training.
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/17042562/235222740-2640ba72-df3d-47eb-aa40-2a6737eb01ea.png" width="1000" alt="NTK initial"/>
+  <br>
+  <i> Figure 7: NTK kernel change over time</i>
+</p>
 
-## Experimentation 
-### Adam optimization
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/17042562/235222970-c2dceaff-dc0b-4cf2-942e-4270e94c13b4.png" width="1000" alt="NTK initial"/>
+  <br>
+  <i> Figure 8: Solution for different widths</i>
+</p>
+
+The figures above show that for wider networks the parameters don't change as much over time, moreover as the network trains over time, the NTK matrix also convergences to a approximate constant, this is shown for all the layer widths, thus supporting the authors in that the NTK matrix will convergence to a constant kernel.
+
+## 6. Experimentation 
+### 6.1 Adam optimization
 An interesting question that arises is how a different optimization strategy affects the training dynamics of the PINN and its associated NTK. The study employed Stochastic Gradient Ddescent (SGD), yet optimization methods incorporating momentum and RMSprop, such as Adam, generally have a higher convergence rate and tend to lead to more optimal solutions [].  We implemented the Adam optimizer and compared its convergence rate with that of the vanilla SGD. The findings are illustrated below in Figure 5. 
 
 <p align="center">
@@ -487,13 +499,21 @@ We can observe from Figure 5(a,b) that the Adam optimizer exhibits a greater rel
   <i><b>Figure 4:</b> 4K Mountains Wallpaper<sup><a href="#ref1">[1]</a></sup></i>
 </p>
 
-### Burgers' equation
+### 6.2 Adaption algorithm
 
-* Show results from experiments
-* No need for large theoretical explanation it can all be a bit loose
+In this section some results of how the adaption algorithm adjusted the training are shown w.r.t. result 1 and result 2
 
-## Conclusion
-* Formal ending, can be very brief and short
+#### Result 1
+![Poisson1D_Epoch=10000_Optimizer=SGD_adapted_neurons_plot_1D](https://user-images.githubusercontent.com/17042562/235224215-6fcd6249-5582-4743-980d-f5ea48597488.png)
+
+![Poisson1D_Epoch=10000_Optimizer=SGD_adapted_neurons_plot_convergence_rate](https://user-images.githubusercontent.com/17042562/235224235-d05892da-6b5f-4fd1-a8f1-2ca3b37f42c1.png)
+
+#### Result 2
+![Poisson1D_Epoch=10000_Optimizer=SGD_adapted_width_plot_1D](https://user-images.githubusercontent.com/17042562/235224436-94ad54e2-0fd9-4783-a118-bd8a7004baaf.png)
+
+![Poisson1D_Epoch=10000_Optimizer=SGD_adapted_width_plot_convergence_rate](https://user-images.githubusercontent.com/17042562/235224449-cc933559-775f-4032-817d-c6a4ae348ba0.png)
+
+![Poisson1D_Epoch=10000_Optimizer=SGD_adapted_width_plot_NTK_change](https://user-images.githubusercontent.com/17042562/235224496-f48c899f-463a-4015-98bc-68e69a48ca4f.png)
 
 
 * [1] When and why PINNs fail to train: A neural tangent kernel perspective https://arxiv.org/abs/2007.14527
