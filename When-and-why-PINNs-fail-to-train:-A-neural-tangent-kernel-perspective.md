@@ -187,7 +187,7 @@ $$
 
 Where $\lambda_{i}(t), \lambda_{i}^{uu}(t), \lambda_{i}^{rr}(t)$ denote the eigenvalues of $\mathbf{K}(t)$, $\mathbf{K_{uu}}(t)$, $\mathbf{K_{rr}}(t)$. 
 
-# 3 Poisson 1D Problem 
+# 3. Poisson 1D Problem 
 
 The authors applied the Physics informed neural network (PINN) to a 1D poisson PDE equation, with the solution $u(x) = \sin(a\pi x)$ where $a$ denotes different frequency amplitudes. This problem is used as a *toy problem* to investigate the training of a PINN through a NTK theory lens. 
 
@@ -210,6 +210,14 @@ $$
 The use of different frequency amplitudes allows the investigation of the spectral bias of the PINN network and using different widths one can study the behavior of the NTK converging.
 Through using the model problem of this PDE problems the authors have found that the convergence rate of the $K_{rr}$ is much greater than $K_{uu}$ with the consequence that the PDE residual converges much faster than fitting the PDE boundary conditions, which may prevent that the network approximating the correct solutions. 
 This discrepancy in convergence rate is one of the fundamental reasons as to why PINNs can often fail to train and yield accurate predictions and the authors have provided a practical technique to address this.
+
+The convergance rate for a kernel matrix $K \in \mathcal{R}^{n \times n}$ is defined as the mean of all eigenvalues $\lambda_{i}$ :
+
+$$
+c = \frac{\sum_{i=1}^{n}{\lambda_{i}}}{n} = \frac{Tr(K)}{n}
+$$
+
+Where the higher c denotes higher convergence rate. 
 
 ## 3.1 Adaptive training
 One of the main reasons why PINN's tend to fail, according to the authors, is due to a significant discrepancy in convergence rate. When some components converge with a different rate than others this may lead to either under or over fitting which will ultimately result in a poor model. One way to track the convergence rate of different components of the network is by analyzing the NTK matrix and in particular its eigenvalues. A higher value of the NTK's eigenvalues relate to a higher rate of change in the network's weights and is therefore equal to a higher convergence rate. While lower eigenvalues, on the other hand, close to zero, indicate that the network's weights don't change a lot anymore and that the network has more or less converged. 
@@ -262,8 +270,7 @@ $$
 \theta_{n+1} = \theta_{n} - \eta \nabla_{\theta} \mathcal{L}(\theta_{n}) 
 $$
 
-
-# 4 Paper reproduction Methodology
+# 4. Paper reproduction Methodology
 ## 4.1 Reproducibility goals
 In our project, we strive to replicate the following outcomes from the target paper:
 ### 4.1.1 Primary
@@ -409,46 +416,76 @@ def compute_jacobian(self, x, grad_fn, residual_fn):
     return J_y
 ```
 
-## Results
-<p align="center">
-  <img src="https://user-images.githubusercontent.com/49863088/235143415-a9a6d3b4-db46-4532-9f14-16f0be76e916.png" width="1000" alt="Reproduction of Figure 1 of the paper"/>
-  <br>
-  <i><b>Figure 2:</b> Reproduction of Figure 1 of the paper<sup><a href="#ref1">[1]</a></sup></i>
-</p>
+## 5. Results
+### Result 1
 
-The results in Figure 2 are consistent with Figure 1 the paper showing a large discrepancy between $K_{uu}$ and $K_{rr}$. The authors believe this to be one of the fundamental reasons for why PINNs often fail to train.
+Result 1 concerned primary result of the initial initialization of the NTK matrices for different frequency amplitudes. This result is shown in the figure below
 
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/49863088/235143933-920986ad-31ce-4511-950a-b7f44807f3e5.png" width="1000" alt="Reproduction of Figure 2 (a) and (b) of the paper"/>
+  <img src="https://user-images.githubusercontent.com/17042562/235214083-4e7d5811-3be4-4150-8dcc-00a2f9d4a21d.png" width="1000" alt="NTK initial"/>
   <br>
-  <i><b>Figure 3:</b> Reproduction of Figure 2 (a) and (b) of the paper<sup><a href="#ref1">[1]</a></sup></i>
+  <i> Figure 3: Initial NTK kernels for different frequency amplitudes</i>
+</p>
+
+However this result only shows the NTK at initial instance, the network is trained for $n = 10000$ epochs with 100 neurons this results in a clear showcase that the PINN will exhibit spectral bias towards lower-frequency components.
+
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/17042562/235215525-40d66960-2b1e-486b-9c8c-6976310b535d.png" width="1000" alt="NTK initial"/>
+  <br>
+  <i> Figure 4: Solution and absolute error for 100 width network</i>
 </p>
 
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/49863088/235144050-2eaa3ea7-7c49-46f3-a721-b26a575f33a3.png" width="1000" alt="4K Mountains Wallpaper"/>
+  <img src="https://user-images.githubusercontent.com/17042562/235215871-66beecf0-4a13-4aec-8307-49d83e3448ce.png" width="1000" alt="NTK initial"/>
   <br>
-  <i><b>Figure 4:</b> 4K Mountains Wallpaper<sup><a href="#ref1">[1]</a></sup></i>
+  <i> Figure 5: Parameter and NTK difference over training time</i>
 </p>
 
+It can be observed from the figure above that the network requires more adaptation and change in parameters to learn the higher frequency components
+
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/17042562/235216372-fe268615-b913-46f2-acc8-7e6ed02095bc.png" width="1000" alt="NTK initial"/>
+  <br>
+  <i> Figure 6: Convergence rate</i>
+</p>
+
+The figure above shows clear indication that the boundary layer convergence is lower and more fluctuating than the PDE residual. Indicating more trouble in capturing the underlying solution.
+
+### Result 2
+
+For result 2, the PINN was investigated for several width and the reproduced main result is shown in the figures below.
+
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/17042562/235219158-c0d08043-a5b7-4fa3-afa6-f7c0bff6a10c.png" width="1000" alt="NTK initial"/>
+  <br>
+  <i> Figure 6: Parameter and NTK difference over training time</i>
+</p>
 
 The results from Figures 3 and 4 show that the relative changes in the parameters and the NTK clearly converges to zero as the width increases. Also, it is shown that the eigenvalues of the NTK at the start of the training get closer and closer to a constant Kernel as the width is increased. This supports the findings of the original paper and the NTK theory for the infinite-width limit stating that at this limit the NTK converges to a limiting kernel which is constant throughout the training.
 
-
-* Show reproduced results
-* Short dicussions of differences and findings
-* Is it a implementation gap or a theory gap?
-
-## Experimentation [Adam and Burgers' Equation]
+## Experimentation 
 ### Adam optimization
-An interesting question that arises is how a different optimization strategy affects the training dynamics of the PINN and its associated NTK. The study employed Stochastic Gradient Descent (SGD), yet optimization methods incorporating momentum and RMSprop, such as Adam, are in some cases better than SGD in terms of convergence rate and reaching an optimal solution. We implemented the Adam optimizer and compared its convergence rate with that of the vanilla SGD for our Poisson 1D optimization problem. The findings are illustrated below in Figure 5. 
+An interesting question that arises is how a different optimization strategy affects the training dynamics of the PINN and its associated NTK. The study employed Stochastic Gradient Ddescent (SGD), yet optimization methods incorporating momentum and RMSprop, such as Adam, generally have a higher convergence rate and tend to lead to more optimal solutions [].  We implemented the Adam optimizer and compared its convergence rate with that of the vanilla SGD. The findings are illustrated below in Figure 5. 
 
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/81443641/235205803-d2fa1f5a-4996-4dc2-88f8-12c83f3a807a.png" width="1000" alt="AdamvsSGD"/
+  <img src="https://user-images.githubusercontent.com/81443641/235205803-d2fa1f5a-4996-4dc2-88f8-12c83f3a807a.png" width="1000" alt="AdamvsSGD"/>
   <br>
   <i><b>Figure 5:</b> Comparison of SGD and Adam Optimizers: Figure (a) illustrates the variation in parameter adjustments for both optimizers throughout all iterations, Figure (b) displays the progression of loss values across all iterations, and Figure (c) demonstrates the convergence rate for boundary and residual terms corresponding to each optimizer [Implementation #2]<sup><a href="#ref1">[1]</a></sup></i>
 </p>
 
-We can observe from Figure 5(a,b) that the Adam optimizer exhibits a greater relative parameter change and reaches a more optimal solution with reduced loss. Additionally, the loss progression trajectory throughout all iterations appears smoother for the Adam optimizer in comparison to SGD. This observation is consistent with the common understanding that the Adam optimizer is better at avoiding unstable fluctuations near the minimum, which is not the case with SGD. Additionally, Figure 5(c) reveals that Adam has a higher convergence rate for both boundary and residual terms, indicating that for this optimization problem and specific learning rate, Adam may be a superior optimizer.
+We can observe from Figure 5(a,b) that the Adam optimizer exhibits a greater relative parameter change and reaches a more optimal solution with reduced loss. Additionally, the loss progression trajectory throughout all iterations appears smoother for the Adam optimizer in comparison to SGD. This observation is consistent with the common understanding that the Adam optimizer is better at avoiding unstable fluctuations near the minimum, which is not the case with SGD. Additionally, Figure 5(c) shows that the convergence rate is higher for the Adam optimizer for both boundary and residual terms, which supports Adam's well-known property of achieving faster convergence than SGD.
+
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/49863088/235155081-26dc7100-6b8c-4f32-8116-0b869ef4c286.png" width="1000" alt="4K Mountains Wallpaper"/>
+  <br>
+  <i><b>Figure 4:</b> 4K Mountains Wallpaper<sup><a href="#ref1">[1]</a></sup></i>
+</p>
+
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/49863088/235155286-422cbb70-6603-4724-82eb-34451d8601c5.png" width="1000" alt="4K Mountains Wallpaper"/>
+  <br>
+  <i><b>Figure 4:</b> 4K Mountains Wallpaper<sup><a href="#ref1">[1]</a></sup></i>
+</p>
 
 ### Burgers' equation
 
