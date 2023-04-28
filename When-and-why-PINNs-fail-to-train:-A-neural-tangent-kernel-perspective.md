@@ -409,7 +409,7 @@ def compute_jacobian(self, x, grad_fn, residual_fn):
     return J_y
 ```
 
-## 5. Results
+## Results
 <p align="center">
   <img src="https://user-images.githubusercontent.com/49863088/235143415-a9a6d3b4-db46-4532-9f14-16f0be76e916.png" width="1000" alt="Reproduction of Figure 1 of the paper"/>
   <br>
@@ -448,6 +448,7 @@ An interesting question that arises is how a different optimization strategy aff
   <i><b>Figure 5:</b> Comparison of SGD and Adam Optimizers: Figure (a) illustrates the variation in parameter adjustments for both optimizers throughout all iterations, Figure (b) displays the progression of loss values across all iterations, and Figure (c) demonstrates the convergence rate for boundary and residual terms corresponding to each optimizer [Implementation #2]<sup><a href="#ref1">[1]</a></sup></i>
 </p>
 
+We can observe from Figure 5(a,b) that the Adam optimizer exhibits a greater relative parameter change and reaches a more optimal solution with reduced loss. Additionally, the loss progression trajectory throughout all iterations appears smoother for the Adam optimizer in comparison to SGD. This observation is consistent with the common understanding that the Adam optimizer is better at avoiding unstable fluctuations near the minimum, which is not the case with SGD.
 
 <p align="center">
   <img src="https://user-images.githubusercontent.com/49863088/235155081-26dc7100-6b8c-4f32-8116-0b869ef4c286.png" width="1000" alt="4K Mountains Wallpaper"/>
@@ -461,7 +462,7 @@ An interesting question that arises is how a different optimization strategy aff
   <i><b>Figure 4:</b> 4K Mountains Wallpaper<sup><a href="#ref1">[1]</a></sup></i>
 </p>
 
-
+We can observe from Figure 5(a,b) that the Adam optimizer exhibits a greater relative parameter change and reaches a more optimal solution with reduced loss. Additionally, the loss progression trajectory throughout all iterations appears smoother for the Adam optimizer in comparison to SGD. This observation is consistent with the common understanding that the Adam optimizer is better at avoiding unstable fluctuations near the minimum, which is not the case with SGD.
 
 ### Burgers' equation
 
