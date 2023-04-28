@@ -130,7 +130,7 @@ We began by importing the necessary packages, including PyTorch, which we utiliz
 ```math
 \begin{align}
 \begin{split}
-f(x) &= -a^(2)*&\pi$sin(a$\pi$x), \\
+f(x) &= -a^(2)*\pisin(a\pix), \\
 g(x) &= 0, x=0,1.
 \end{split}
 \end{align}
