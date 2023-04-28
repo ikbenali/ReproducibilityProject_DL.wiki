@@ -183,6 +183,8 @@ In order to analyze the network's behaviour using the NTK matrices, we also had 
 * 1 Person who verifies code and reads theory
 
 ## Results
+![image](https://user-images.githubusercontent.com/49863088/235143415-a9a6d3b4-db46-4532-9f14-16f0be76e916.png)
+***Figure 2:** Reproduction of Figure 1 of the paper[^1 ]*
 
 * Show reproduced results
 * Short dicussions of differences and findings
