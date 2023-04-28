@@ -112,7 +112,7 @@ In our project, we strive to replicate the following outcomes from the target pa
 In our project, we strive to replicate the following outcomes from the target paper:
 ### Replication goals
 * Recreate Figure 1 and Figure 2 from the paper using PyTorch (original paper used TensorFlow)
-    * Reproduce Figure 1 from the paper
+    * Reproduce the subfigures from Figure 1 of the paper
          * Plot the eigenvalues of $K$, $K_{uu}$ and $K_{rr}$ at initialization ($n = 0$) for the 1D Poisson Equation $u(x) = sin(aπx)$ with a $width = 100$
          * The eigenvalues provide great insight into the NTK’s and its submatrices sensitivity w.r.t the
          change in the parameters. A low eigenvalue for K indicates a low change or response in the network 
