@@ -14,16 +14,16 @@ Responsibilities:
 * Patrik Ahola: Primarily responsible for the blog, filled in background theory, put in results and the theoretical info. Checked on whether implementation 1 and 2 ran correctly on hardware. 
 
 
-## Introduction
+# 1 Introduction
 Physics-informed Neural Network (PINN) concerns the application of neural networks that are trained to solve partial differential equations as a supervised learning task and respecting the law of physics defined by the PDE and its conditions. Much application and research has been done with empirical success, but not much research has been done to investigate of how these constrained neural networks behave during training and why such models sometimes fail to train at all.
 
 The paper chosen for the reproducibility project investigates the reason as to why Physics informed neural network have a  difficulty to train through the lens of Neural Tangent Kernel (NTK) theory. In this reproducibility plan reference to this paper will be made as the authors of this paper. All information found is referenced or otherwise attributed to the paper itself.
 
 This report presents the implementation and results produced for the toy problem, *Poisson 1D* equation from the NTK perspective, but also observe how training behaves using a different optimizer, Adam. Moreover, to provide insight on whether the NTK theory is applicable on other PDE problems. The Viscous Burger 1D PDE is also analyzed.
 
-## Background Theory 
+# 2. Background Theory 
 
-### PINN
+## 2.1 PINN
 <p align="center">
   <img src="https://pub.mdpi-res.com/applsci/applsci-10-05917/article_deploy/html/images/applsci-10-05917-g002.png" width="500" alt="Reproduction of Figure 1 of the paper"/>
   <br>
@@ -66,7 +66,7 @@ $$
 
 Here, $\theta_{n}$ are the parameters at step $n$ and are adjusted based on the gradient of the loss function with $\eta$ being the learning step that determines the magnitude at which the weights will be adjusted. 
 
-### NTK
+## 2.2 NTK
 The Neural Tangent Kernel (NTK) Theory has been presented in the original work[^3] whereby a fully connected neural network was studied in the infinite-width limit. Whereby a neural network that is random initialized will be equivalent to a Gaussian Process in the infinite-width limit, thus connecting them to kernel methods. The figure below illustrates such a behavior.
 
 <p align="center">
@@ -116,7 +116,7 @@ $$
 \mathbf{K(x,x')} = \nabla_{\theta} \mathbf{\mathcal{F}(x,\theta)} \nabla_{\theta} \mathbf{\mathcal{F}(x',\theta)}
 $$
 
-### PINN + NTK 
+## 2.3 PINN + NTK 
 
 Following the expression of the NTK in the previous section and the general form of PINN in section, the authors of the reproducibility paper have applied NTK theory to PINN. The definition how the solution $u(t)$ and $L [u] (t)$ evolve during training by gradient descent, is expressed as: 
 
@@ -187,7 +187,7 @@ $$
 
 Where $\lambda_{i}(t), \lambda_{i}^{uu}(t), \lambda_{i}^{rr}(t)$ denote the eigenvalues of $\mathbf{K}(t)$, $\mathbf{K_{uu}}(t)$, $\mathbf{K_{rr}}(t)$. 
 
-## Poisson 1D Problem 
+# 3 Poisson 1D Problem 
 
 The authors applied the Physics informed neural network (PINN) to a 1D poisson PDE equation, with the solution $u(x) = \sin(a\pi x)$ where $a$ denotes different frequency amplitudes. This problem is used as a *toy problem* to investigate the training of a PINN through a NTK theory lens. 
 
@@ -211,7 +211,7 @@ The use of different frequency amplitudes allows the investigation of the spectr
 Through using the model problem of this PDE problems the authors have found that the convergence rate of the $K_{rr}$ is much greater than $K_{uu}$ with the consequence that the PDE residual converges much faster than fitting the PDE boundary conditions, which may prevent that the network approximating the correct solutions. 
 This discrepancy in convergence rate is one of the fundamental reasons as to why PINNs can often fail to train and yield accurate predictions and the authors have provided a practical technique to address this.
 
-### Adaptive training
+## 3.1 Adaptive training
 One of the main reasons why PINN's tend to fail, according to the authors, is due to a significant discrepancy in convergence rate. When some components converge with a different rate than others this may lead to either under or over fitting which will ultimately result in a poor model. One way to track the convergence rate of different components of the network is by analyzing the NTK matrix and in particular its eigenvalues. A higher value of the NTK's eigenvalues relate to a higher rate of change in the network's weights and is therefore equal to a higher convergence rate. While lower eigenvalues, on the other hand, close to zero, indicate that the network's weights don't change a lot anymore and that the network has more or less converged. 
 The authors utilized this information and proposed a novel training strategy which involves modifying the NTK eigenvalues to remove the discrepancy in convergence and improve the accuracy of the model during training. To do this they added two tunable hyper-parameters, $\lambda_{b}$ and $\lambda_{r}$, to the loss function, giving:
 
@@ -263,23 +263,24 @@ $$
 $$
 
 
-## Paper reproduction
-### Reproducibility goals
+# 4 Paper reproduction Methodology
+## 4.1 Reproducibility goals
 In our project, we strive to replicate the following outcomes from the target paper:
-#### Primary
+### 4.1.1 Primary
 * Recreate <b>Figure 1</b> and <b>Figure 2</b> from the paper using PyTorch (original paper used TensorFlow)
     * Reproduce the subfigures from <b>Figure 1</b> of the paper
          * These subfigures display the eigenvalues of $K$, $K_{uu}$, and $K_{rr}$ at initialization ($n = 0$) for the 1D Poisson Equation $u(x) = sin(aπx)$ with different frequency component values of $a$ (1, 2, and 3) and a layer width of 100
     * Reproduce the subfigures from <b>Figure 2</b> of the paper
          * These subfigures illustrate the relative change of parameters $\theta$ and the NTK over 10,000 iterations for different layer widths (10, 100, 500) in subfigures (a) and (b), as well as the difference between the eigenvalues of the NTK at initialization and at the end for a width layer of 500
-#### Secondary
+### 4.1.2 Secondary
 * Investigate the performance of the Adam optimizer
 * Implement the Adaptive Training Algorithm from the paper and investigate its impact
 * Experiment with a new PDE (Burgers' equation)
 
-### Implementation
-#### PDE Setup
-We began by importing the necessary packages, including PyTorch, which we utilized in creating the PINN. Additionally, we implemented the forcing and boundary functions for the 1D Poisson equation, as defined in the article,
+## 4.2 Implementation
+
+### 4.2.1 PDE Setup
+We began by importing the necessary packages, including PyTorch, which we utilized in creating the PINN. Additionally, we implemented the forcing and boundary functions for the 1D Poisson equation, as defined in the paper
 
 ```math
 \begin{align}
@@ -311,7 +312,7 @@ def g_x(x, xb):
 
 The PDE and its residuals were created using sympy, which allows for easy formulation.
 
-#### PINN
+### 4.2.2 PINN
 Our implementation of the PINN class includes one hidden (PyTorch) linear layer and utilizes Xavier weight initialization. The training process of our PINN can be outlined as follows:
 1. Randomly generate $N$ samples of input $x$ of the boundary $x = 0,1$ and of the residual $x \in [0,1]$
 ```python
@@ -340,35 +341,30 @@ training_batches = len(XTrain)
 2. Pass the samples through the PINN $\mathcal{N}(x,\theta)$ to compute predicted solution $\hat{u}$
 ```python
 
-            xr = x[:,0].view(-1,1).to(device); xb = x[:,1].view(-1,1).to(device)
+xr = x[:,0].view(-1,1).to(device); xb = x[:,1].view(-1,1).to(device)
+x = torch.stack([xr, xb], dim=0)
 
-            x = torch.stack([xr, xb], dim=0)
-            ### Predict interior points
-            u_hat_x   = net(xr)
-        
-            # determine gradients w.r.t interior points
-            U_x       =  net.compute_pde_gradient(u_hat_x, xr)
+### Predict interior points
+u_hat_x   = net(xr)
+# determine gradients w.r.t interior points
+U_x       =  net.compute_pde_gradient(u_hat_x, xr)
+### BOUNDARY DOMAIN
+u_hat_xb    = net(xb)
+# determine gradients w.r.t boundary points
+U_xb       =  net.compute_pde_gradient(u_hat_xb, xb)
+# Compute forcing/source function
+fx = f_x(a, xr).T.to(device)
+# compute boundary condition
+gx = g_x(xb, X_bc).T.to(device)
 
-            ### BOUNDARY DOMAIN
-            u_hat_xb    = net(xb)
+# Stack
+U = torch.stack((U_x, U_xb), dim=0)
 
-            # determine gradients w.r.t boundary points
-            U_xb       =  net.compute_pde_gradient(u_hat_xb, xb)
-            
-            # Compute forcing/source function
-            fx = f_x(a, xr).T.to(device)
-
-            # compute boundary condition
-            gx = g_x(xb, X_bc).T.to(device)
-
-            # Stack
-            U = torch.stack((U_x, U_xb), dim=0)
-
-            ## Backward step
-            net.backward(x, U, fx, gx)
-            epoch_loss += net.loss.item()
-            if i == len(XTrain) - 1:
-                x_prime  = x
+## Backward step
+net.backward(x, U, fx, gx)
+epoch_loss += net.loss.item()
+if i == len(XTrain) - 1:
+    x_prime  = x
 ```
 
 3. Use Pytorch Autograd to derive the necessary differential terms ( e.g. $u_{x} = \frac{\partial \hat{u}}{\partial x}, u_{xx} = \frac{\partial^{2}\hat{u}}{\partial^{2}x}$ ) with $\hat{u}$
@@ -380,7 +376,7 @@ uxx  = torch.autograd.grad(ux, x, grad_outputs=torch.ones_like(ux),  create_grap
 5. Calculate the gradient of the loss with respect to the parameters
 6. Update the parameter $\theta$ using gradient descent.
 
-#### NTK
+### 4.2.3 NTK
 We implemented the calculation of the Neural Tangent Kernel (NTK) using the following steps:
 1. Compute the Jacobian of the network output $\hat{u}^{b}$ and $\hat{u}^{r}_{xx}$ w.r.t. the weights.
 2. Compute the dot product of the Jacobians for each input pair of $x_{b}$ and $x_{r}$ to obtain $Kuu$, $Kur$ and $Krr$. 
