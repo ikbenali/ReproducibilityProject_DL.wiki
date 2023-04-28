@@ -32,70 +32,93 @@ This report presents the implementation and results produced for the toy problem
 The schematic shown in Figure 1 is an example of a PINN network that learns to approximate the solution $u(x, t)$ by a (deep) Neural network (NN) $\mathcal{N}(\mathbf{x,t};\mathbf{\theta})$ with parameters $\mathbf{\theta}$, which is a collection of all parameters in the network (weights & biases), for a (non-linear) Partial Differential Equation (PDE), for example, the following form[^2][^3] :
 
 $$
-\begin{align}
-L[u](x,t) &= f(x,t), \hspace{1cm} \forall x \in \Omega \\
-u(x,t) &= g(x,t), \hspace{1.3cm} t \in [0,T], \hspace{1cm} x\in \partial\Omega
-\end{align}
+\begin{split}
+L [u] (x,t) &= f(x,t), \hspace{1cm} \forall x \in \Omega \\
+u(x,t)    &= g(x,t), \hspace{1.3cm} t \in [0,T], \hspace{1cm} x\in \partial\Omega
+\end{split}
 $$
 
 Where $L$ is the differential operator and $u(x,t)$ is the unknown solution with $x=(x_{1}, x_{2}, ... x_{d})$ in bounded domain $\Omega$. For non-stationairy problems, time $t$ is considered as an additional coordinate of $x$,  with thus $\Omega$ being the spatio-temporal domain. 
 The functions $f(x,t), g(x,t)$ define the source/forcing function and boundary condition of the PDE respectively. 
 
 The training of  $\mathcal{N}(\mathbf{x,t};\mathbf{\theta})$, is a supervised learning process through an adaption of its parameters $\theta$ with respect to the physical laws of the PDE. These physical laws are incorporated as a composite loss function as shown by the equation below:
-$$ \mathcal{L}(\theta) = \mathcal{L}_{r}(\theta) + \mathcal{L}_{b}(\theta) $$
-Where $\mathcal{L}_{r}$ denotes the loss of PDE residual, $\mathcal{L}_{r}$ denotes the loss of w.r.t. to the boundary condition. These losses are formulated as following:
-$$r(\mathbf{x, \theta})   = L[\hat{u}](x, t, \theta) - f(x, t) $$
+
 $$
-\begin{align}
+\mathcal{L}(\theta) = \mathcal{L}_{r}(\theta) + \mathcal{L}_{b}(\theta)
+$$
+
+Where $\mathcal{L_{r}}$ denotes the loss of PDE residual, $\mathcal{L_{b}}$ denotes the loss of w.r.t. to the boundary condition. These losses are formulated as following:
+
+$$
+\begin{split}
+r(\mathbf{x, \theta})   &= L[\hat{u}](x, t, \theta) - f(x, t) \\
 \mathcal{L}_{r}(\theta) &= \frac{1}{2}\sum_{i=1}^{N_{r}} |r(x_{r}^{i}, t, \theta)|^{2} \\
-    \mathcal{L}_{b}(\theta) &= \frac{1}{2}\sum_{i=1}^{N_{b}} |\hat{u}(x_{b}^{i}, t, \theta) - g(x_{b}^{i}, t)|^2 
-\end{align}
+\mathcal{L}_{b}(\theta) &= \frac{1}{2}\sum_{i=1}^{N_{b}} |\hat{u}(x_{b}^{i}, t, \theta) - g(x_{b}^{i}, t)|^2
+\end{split}
 $$
+
 Here $\hat{u}(x)$ is the prediction by the PINN and $N_{r}$, $N_{b}$  denote the batch sizes for the training data, which can be randomly sampled at each iteration of a gradient descent algorithm, such as:
+
 $$ 
 \theta_{n+1} = \theta_{n} - \eta \nabla_{\theta} \mathcal{L}(\theta_{n}) 
 $$
+
 Here, $\theta_{n}$ are the parameters at step $n$ and are adjusted based on the gradient of the loss function with $\eta$ being the learning step that determines the magnitude at which the weights will be adjusted. 
 
 ### NTK
-The Neural Tangent Kernel (NTK) Theory has been presented in the original work [^3] whereby a fully conected neural network was studied in the infinite-width limit. Whereby a neural network that is random initiliased will be equivalent to a Gaussian Process in the inifite-width limit, thus connecting them to kernel methods. Figure 1 illustrates such a behaviour.
+The Neural Tangent Kernel (NTK) Theory has been presented in the original work[^3] whereby a fully connected neural network was studied in the infinite-width limit. Whereby a neural network that is random initialized will be equivalent to a Gaussian Process in the infinite-width limit, thus connecting them to kernel methods. The figure below illustrates such a behavior.
 
-![Figure](https://1.bp.blogspot.com/-m-_0Upoo_SA/XmvRoCmOKfI/AAAAAAAAFfI/V4yfx8WDBvgaAYdyaD2C8ZblkxNKCvcrwCLcBGAsYHQ/s640/1_640_50fps_FINAL_VERSION.gif)
-*Figure 2: Inifinte-width limit [^2]*
 
-The original work provided the prove that the evolution of a neural network can be described by a kernel, the neural tangent kernel (NTK). As the neural network is random initiliased, this NTK will also be random. As the network goes to the infinite-width, this NTK stays *constant* during training. 
+![](https://1.bp.blogspot.com/-m-_0Upoo_SA/XmvRoCmOKfI/AAAAAAAAFfI/V4yfx8WDBvgaAYdyaD2C8ZblkxNKCvcrwCLcBGAsYHQ/s640/1_640_50fps_FINAL_VERSION.gif)
+*Figure 2: Infinite-width limit [^2]*
+
+The original work provided the prove that the evolution of a neural network can be described by a kernel, the neural tangent kernel (NTK). As the neural network is random initialized, this NTK will also be random. As the network goes to the infinite-width, this NTK stays *constant* during training. 
 
 The formulation of the NTK concerns the inner product of the network function gradient with respect to the parameters $\theta(t)$ at (training) time $t$.
-$$ K_{t}(x,x') = \left\langle
- \frac{\partial \mathcal{F}(x,\theta(t))}{\partial \theta}, \frac{\partial \mathcal{F}(x,\theta(t))}{\partial \theta} \right\rangle $$
+$$ 
+K_{t}(x,x') = \left\langle
+\frac{\partial \mathcal{F}(x,\theta(t))}{\partial \theta}, \frac{\partial \mathcal{F}(x,\theta(t))}{\partial \theta} \right\rangle 
+$$
+
 Here $x$ and $x'$ are two different input vectors. This kernel convergences to a deterministic kernel $\Theta^{L}(x,x')$ at random initialization as the width of hidden layer(s) (L) goes to infinity. 
 
-The NTK can intuitively be found through the gradient descent dynamics as defined in [^3] by taking a infinitesimally small learning rate and substituting a simple loss function, one can write the evolution of the parameters over time yielding the following expression. This gradient descent dynamics equation can be seen as a gradient flow ordinairy differential equation (ODE). 
+The NTK can intuitively be found through the gradient descent dynamics as defined in [^3] by taking a infinitesimally small learning rate and substituting a simple loss function, one can write the evolution of the parameters over time yielding the following expression. This gradient descent dynamics equation can be seen as a gradient flow ordinary differential equation (ODE). 
 For a network $\mathcal{N}(x;\theta)$
 
 1.  Taking the derivative w.r.t. time $t$ the evolution of the network $\mathcal{N}$ can be determined using the chain rule
+
 $$
 \dot{\mathcal{F}}(x,\theta_t) = \nabla_{\theta} \mathcal{F}(x,\theta(t)) \dot\theta_t
 $$
+
 2. As per the gradient descent, take infinitesimally learning rate and rewrite to find gradient descent dynamics, w.r.t. data pair $(x, x')$: 
+
 $$
-\begin{align}
-\underset{\eta \rightarrow 0}{lim} \frac{\theta_{n+1} - \theta_{n}}{\eta} &= -\nabla_{\theta}\mathcal{L}(\theta) \\
-\dot \theta_{t}   &=  -\nabla_{\theta} (\frac{1}{2} | \mathbf{\mathcal{F}(x,\theta_{t})} - \mathbf{\overline{y}}|^{2}) \\
-&= -\nabla_{\theta} \mathbf{\mathcal{F}(x',\theta)} (\mathbf{\mathcal{F}(x',\theta)} - \mathbf{\overline{y}})
-\end{align}        
+\begin{split}
+\underset{\eta \rightarrow 0}{lim} \frac{\theta_{n+1} - \theta_{n}}{\eta} &= -\nabla_{\theta}\mathcal{L}(\theta)\\
+\dot \theta_{t}   &=  -\nabla_{\theta} (\frac{1}{2} | \mathbf{\mathcal{F}(x,\theta_{t})} - \mathbf{\overline{y}}|^{2})\\
+&=-\nabla_{\theta} \mathbf{\mathcal{F}(x',\theta)} (\mathbf{\mathcal{F}(x',\theta)} - \mathbf{\overline{y}})
+\end{split}
 $$
+
+
 3. Express the evolution of model predictions over time with:
+
 $$\dot{\mathcal{F}}(x,\theta_t) =  -\underbrace{\nabla_{\theta} \mathbf{\mathcal{F}(x,\theta)} \nabla_{\theta} \mathbf{\mathcal{F}(x',\theta)}}_{\text{Neural Tangent Kernel}}
-        (\mathbf{\mathcal{F}(x',\theta)} - \mathbf{\overline{y}})$$
+        (\mathbf{\mathcal{F}(x',\theta)} - \mathbf{\overline{y}})
+$$
+
 This results in the NTK expression :
 
 $$
 \mathbf{K(x,x')} = \nabla_{\theta} \mathbf{\mathcal{F}(x,\theta)} \nabla_{\theta} \mathbf{\mathcal{F}(x',\theta)}
 $$
+
 ### PINN + NTK 
 
-Following the expression of the NTK in the previous section and the general form of PINN in section, the authors of the reproducibility paper have applied NTK theory to PINN. Defining the data points $\{x_{b}^{i}, g(x_{b}^{i})\}_{i=1}^{N_{b}}$ and $L[u](t)= L[u](x_{r}, \theta(t)) = \{L[u](x_{r}^{i},\theta(t))\}_{i=1}^{N_{r}}$. It can then be defined on how the solution $u(t)$ and $L[u](t)$ evolve during training by gradient descent, which is expressed as: 
+Following the expression of the NTK in the previous section and the general form of PINN in section, the authors of the reproducibility paper have applied NTK theory to PINN. 
+
+Defining the data points $\{x_{b}^{i},g(x_{b}^{i})\}_{i=1}^{N_{b}}$ and $L[u](t)= L[u](x_{r}, \theta(t)) = \{L[u](x_{r}^{i},\theta(t))\}_{i=1}^{N_{r}}$. It can then be defined on how the solution $u(t)$ and $L[u](t)$ evolve during training by gradient descent, which is expressed as: 
 
 $$ 
 \begin{bmatrix}
@@ -114,7 +137,8 @@ $$
     L[\hat{u}](\mathbf{x_{r}, \theta(t)}) - f(\mathbf{x_{r}})
 \end{bmatrix}
 $$
- As is evident from the NTK matrix $\mathbf{K(t)}$ above, there are multiple sub matrices (\textit{sub kernels}), $\mathbf{K_{uu}, K_{ur}, K_{rr}}$ in the NTK, for which each kernel can be related to convergence of the respective losses. The full matrix, $\mathbf{K}$ can is used as an indicator of the overall loss. Each $(i,j)$-th entry of the matrices can expressed as following:
+
+As is evident from the NTK matrix $\mathbf{K(t)}$ above, there are multiple sub matrices (\textit{sub kernels}), $\mathbf{K_{uu}, K_{ur}, K_{rr}}$ in the NTK, for which each kernel can be related to convergence of the respective losses. The full matrix, $\mathbf{K}$ can is used as an indicator of the overall loss. Each $(i,j)$-th entry of the matrices can expressed as following:
 
 $$
 \begin{split}
@@ -126,6 +150,7 @@ $$
   \left\langle \frac{dL[\hat{u}](x_{r}^{i}, \theta(t) )}{d\theta}, \frac{dL[\hat{u}](x_{r}^{j}, \theta(t) )}{d\theta} \right\rangle 
 \end{split}
 $$
+
 One can also simplify the expression of this matrix as Jacobian matrices of $u(t)$ and $L$ with respect to $\theta$, resulting in the following expressions[^4] :
 
 $$
@@ -136,7 +161,9 @@ $$
 \end{split}
 \end{align}
 $$
+
 Resulting in the NTK described as:
+
 $$
     \mathbf{K(t)}   = 
     \begin{bmatrix}
@@ -153,14 +180,14 @@ One particular finding is that the components of the target function correspondi
 
 This results in the finding that one can define the eigenvalues of the NTK through the expression of Equation \ref{eq:NTK_short_form} and by using the positive-definiteness property of the NTK:
 
-$$\begin{align}
+$$
     \begin{split}
         \sum_{i=1}^{N_{b} + N_{r}} \lambda_{i}(t) &= Tr(\mathbf{K(t)}) = Tr(\mathbf{J}_{u}^{T}(t)\mathbf{J}_{u}(t) + \mathbf{J}_{r}^{T}(t)\mathbf{J}_{r}(t)) \\ 
         &= Tr(\mathbf{J}_{u}^{T}(t)\mathbf{J}_{u}(t))  + Tr(\mathbf{J}_{r}^{T}(t)\mathbf{J}_{r}(t)) \\ 
         &= \sum_{i=1}^{N_{b}} \lambda_{i}^{uu}(t) + \sum_{i=1}^{N_{r}} \lambda_{i}^{rr}(t)
     \end{split}
-\end{align}
 $$
+
 Where $\lambda_{i}(t), \lambda_{i}^{uu}(t), \lambda_{i}^{rr}(t)$ denote the eigenvalues of $\mathbf{K}(t)$, $\mathbf{K_{uu}}(t)$, $\mathbf{K_{rr}}(t)$. 
 
 ## Poisson 1D Problem 
