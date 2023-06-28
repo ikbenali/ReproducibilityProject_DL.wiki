@@ -508,6 +508,8 @@ In this section some results of how the adaption algorithm adjusted the training
 ![Poisson1D_Epoch=10000_Optimizer=SGD_adapted_width_plot_NTK_change](https://user-images.githubusercontent.com/17042562/235224496-f48c899f-463a-4015-98bc-68e69a48ca4f.png)
 *Figure 14: PINN NTK K convergence*
 
+It can be seen that the algorithm works properly and adjusts to utilize the information gained through the NTK kernel. 
+
 ### 6.3 Viscious Burger's Equation
 
 For this problem a dataset of 960 points is generated for the interior points ($N_{r}$) and 320 points for the initial and boundary conditions ($N_{b}$, $N_{i}$) as per the Latin Hypercube sampling method, at each epoch. To maintain a feasible amount of training, these 960 points are trained in batches and the backward gradients are accumulated before the optimisation step. 
@@ -538,10 +540,11 @@ https://github.com/ikbenali/ReproducibilityProject_DL/assets/17042562/9e1417a6-0
 
 ![ViscidBurger1D_noadaptation](https://github.com/ikbenali/ReproducibilityProject_DL/blob/main/Implementation_1/Burgers/output/figures/ViscidBurger1D/80000/Adam/ViscidBurger1D_adapted_unevenBatches_plot_2D.png)
 
+It can be observed that despite the more fluctuating jump at each interval the NTK is re-computed, it converges back to a lower loss, with eventually resulting with a more accurate fit. 
+There still exist pitfalls where there is a balancing act balancing act between suffient set of datapoints and batch size. If the batch size or dataset is too small, the adaptation algorithm can have negative weights resulting in unstable training behavior. To mitigate this issue, the weights have been clamped to not be negative and diminish from the loss function and thus the NTK. More investigation is required as to why this issue arises. 
 
 
 # References
-It can be seen that the algorithm works properly and adjusts to utilize the information gained through the NTK kernel. 
 
 * [1] When and why PINNs fail to train: A neural tangent kernel perspective https://arxiv.org/abs/2007.14527
 * [2] Solving Partial Differential Equations Using Deep Learning and Physical Constraints https://www.mdpi.com/2076-3417/10/17/5917#
