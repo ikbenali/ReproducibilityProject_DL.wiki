@@ -508,6 +508,31 @@ In this section some results of how the adaption algorithm adjusted the training
 ![Poisson1D_Epoch=10000_Optimizer=SGD_adapted_width_plot_NTK_change](https://user-images.githubusercontent.com/17042562/235224496-f48c899f-463a-4015-98bc-68e69a48ca4f.png)
 *Figure 14: PINN NTK K convergence*
 
+### 6.3 Viscious Burger's Equation
+
+#### Viscous Burger 1D - No adaptation 
+
+https://github.com/ikbenali/ReproducibilityProject_DL/assets/17042562/0250757e-aa19-46ee-afef-f09b5910bffc
+
+![ViscidBurger1D_noadaptation](https://github.com/ikbenali/ReproducibilityProject_DL/blob/main/Implementation_1/Burgers/output/figures/ViscidBurger1D/80000/Adam/ViscidBurger1D_plot_2D.png)
+
+#### Viscous Burger 1D - With adaptation
+
+https://github.com/ikbenali/ReproducibilityProject_DL/assets/17042562/4d8ee8bb-ca4e-4135-a0b2-62a3b0e2e784
+
+![ViscidBurger1D_noadaptation](https://github.com/ikbenali/ReproducibilityProject_DL/blob/main/Implementation_1/Burgers/output/figures/ViscidBurger1D/80000/Adam/ViscidBurger1D_adapted_plot_2D.png)
+
+#### Viscous Burger 1D - With adaptation & Uneven Batch sizes
+
+https://github.com/ikbenali/ReproducibilityProject_DL/assets/17042562/9e1417a6-0ed8-48a8-afb5-1fb89b4726db
+
+https://github.com/ikbenali/ReproducibilityProject_DL/blob/main/Implementation_1/Burgers/output/figures/ViscidBurger1D/80000/Adam/ViscidBurger1D_adapted_unevenBatches_ani_2D.mp4
+
+![ViscidBurger1D_noadaptation](https://github.com/ikbenali/ReproducibilityProject_DL/blob/main/Implementation_1/Burgers/output/figures/ViscidBurger1D/80000/Adam/ViscidBurger1D_adapted_unevenBatches_plot_2D.png)
+
+
+
+# References
 It can be seen that the algorithm works properly and adjusts to utilize the information gained through the NTK kernel. 
 
 * [1] When and why PINNs fail to train: A neural tangent kernel perspective https://arxiv.org/abs/2007.14527
