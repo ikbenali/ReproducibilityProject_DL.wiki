@@ -510,6 +510,16 @@ In this section some results of how the adaption algorithm adjusted the training
 
 ### 6.3 Viscious Burger's Equation
 
+For this problem a dataset of 960 points is generated for the interior points ($N_{r}$) and 320 points for the initial and boundary conditions ($N_{b}$, $N_{i}$) as per the Latin Hypercube sampling method, at each epoch. To maintain a feasible amount of training, these 960 points are trained in batches and the backward gradients are accumulated before the optimisation step. 
+The training is done using the Adamp Optimizer with a learning rate of 1e-5 for 80000 epochs. The PINN consist of 5 layers with 400 neurons each layer. 
+
+| Experiment                         | Data points                 | Batch sizes                |
+|------------------------------------|-----------------------------|----------------------------|
+| No adaptation                      | Nr = 960 Nb = 320  Ni = 320 | Br = 320 Bb = 320 Bi = 320 |
+| With adaptation                    | Nr = 960 Nb = 320  Ni = 320 | Br = 320 Bb = 320 Bi = 320 |
+| With adaptation and uneven batches | Nr = 960 Nb = 64  Ni = 128  | Br = 320 Bb = 64 Bi = 128  |
+
+
 #### Viscous Burger 1D - No adaptation 
 
 https://github.com/ikbenali/ReproducibilityProject_DL/assets/17042562/0250757e-aa19-46ee-afef-f09b5910bffc
@@ -525,8 +535,6 @@ https://github.com/ikbenali/ReproducibilityProject_DL/assets/17042562/4d8ee8bb-c
 #### Viscous Burger 1D - With adaptation & Uneven Batch sizes
 
 https://github.com/ikbenali/ReproducibilityProject_DL/assets/17042562/9e1417a6-0ed8-48a8-afb5-1fb89b4726db
-
-https://github.com/ikbenali/ReproducibilityProject_DL/blob/main/Implementation_1/Burgers/output/figures/ViscidBurger1D/80000/Adam/ViscidBurger1D_adapted_unevenBatches_ani_2D.mp4
 
 ![ViscidBurger1D_noadaptation](https://github.com/ikbenali/ReproducibilityProject_DL/blob/main/Implementation_1/Burgers/output/figures/ViscidBurger1D/80000/Adam/ViscidBurger1D_adapted_unevenBatches_plot_2D.png)
 
