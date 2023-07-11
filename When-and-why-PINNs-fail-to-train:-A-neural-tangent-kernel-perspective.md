@@ -299,13 +299,19 @@ g(x) &= 0, \quad x=0,1.
 ```
 using the following Python code block: 
 ```python
-# Forcing function
 def f_x(a, x):
+    """
+    Source/Forcing function
+    """
     fx = -(a**2)*(torch.pi**2)*torch.sin(a*torch.pi*x)
-    return fx.view(-1,1)
+       
+    return fx
 
-# Boundary condition
 def g_x(x, xb):
+    """
+    Boundary condition
+    """
+    
     ub = torch.zeros(x.size(), dtype=dtype)
 
     xb1_idx = torch.where(x == xb[0])[0]
@@ -314,16 +320,15 @@ def g_x(x, xb):
     ub[xb1_idx] = 0
     ub[xb2_idx] = 0
 
-    return ub.view(-1,1)
+    return ub
 ```
 
 The PDE and its residuals were created using sympy, which allows for easy formulation.
 
 ### 4.2.2 PINN
 Our implementation of the PINN class includes one hidden (PyTorch) linear layer and utilizes Xavier weight initialization. The training process of our PINN can be outlined as follows:
-1. Randomly generate $N$ samples of input $x$ of the boundary $x = 0,1$ and of the residual $x \in [0,1]$
+1. Generate $N$ samples of input $x$ of the boundary $x = 0,1$ and of the residual $x \in [0,1]$
 ```python
-# Number of samples (N)
 # Define PDE domain
 X_0,X_N = 0.,1.
 X_bc  = [X_0, X_N]
@@ -342,7 +347,6 @@ Br      = 100
 Bb      = 100
 rand_sampler = RandomSampler(X, replacement=True)
 XTrain       = DataLoader(X, Br ,sampler=rand_sampler)
-training_batches = len(XTrain)
 ```
 
 2. Pass the samples through the PINN $\mathcal{N}(x,\theta)$ to compute predicted solution $\hat{u}$
@@ -387,33 +391,77 @@ uxx  = torch.autograd.grad(ux, x, grad_outputs=torch.ones_like(ux),  create_grap
 The computation of the NTK was done in the jacobian manner, where for each sample of the respective solution at boundary $\hat{u}(x_{b}$ and linear operator $L [\hat{u}] (x_{r} $, the jacobian w.r.t. the parameters $\theta$ was determined. Using the computation of the resp. sub-matrices the whole matrix can then be computed. This is done using the following python function 
 
 ```python
-def compute_jacobian(self, x, grad_fn, residual_fn):
+def compute_vjp(lhs, params, v):
+row = torch.autograd.grad(lhs, params, grad_outputs=v, retain_graph=True)
+return row
 
-    device = self.device
-    dtype  = self.dtype
+def compute_jacobian(self, x1, x2, grad_fn, residual_fn, compute_grad=True, offload=True):
 
-    #### forward pass points with current parameters and compute gradients w.r.t points
-    y   = self.forward(x)
-    y_x = grad_fn(y, x)
-    
-    #### Compute LHS of PDE equation and set the rhs to zero
-    rhs = torch.zeros((x.shape[0],1), dtype=dtype, device=device).T
-    lhs = residual_fn(x.T, y_x, rhs).view(-1)
-    N   = lhs.shape[0]
-    I_N = torch.eye(N, dtype=dtype, device=device)
+device = self.device
+dtype  = self.dtype
 
-    #### Compute the Jacobian
-    if N <= 1000:
-        flatten_grad = lambda col: torch.hstack([elem.detach().view(N,-1) for elem in col])
-        J_y = flatten_grad(torch.autograd.grad(lhs, self.parameters(), I_N, is_grads_batched=True))
+#### forward pass points with current parameters and compute gradients w.r.t points
+
+# Compute for batch set 1
+y1      = self.forward(x1)
+y1_grad = grad_fn(y1, x1)
+
+# Compute for batch set 2
+y2   = self.forward(x2)
+y2_grad = grad_fn(y2, x2)
+
+#### Compute LHS of PDE equation and set the rhs to zero
+rhs = torch.zeros((x1.shape[0],1), dtype=dtype, device=device).T
+
+# batch set 1
+lhs1 = residual_fn(x1.T, y1_grad, rhs).view(-1)
+
+# batch set 2
+lhs2 = residual_fn(x2.T, y2_grad, rhs).view(-1)
+
+# Dimension should be the same for batch set 1 and 2
+N   = lhs1.shape[0]
+I_N = torch.eye(N, dtype=dtype, device=device)
+
+jacobian = torch.vmap(self.compute_vjp, (None, None, 0), chunk_size=400)
+
+#### Compute the Jacobian
+if N <= 400:
+    J_y1 = list(torch.autograd.grad(lhs1, self.parameters(), I_N, is_grads_batched=True))
+    J_y2 = list(torch.autograd.grad(lhs2, self.parameters(), I_N, is_grads_batched=True))
+else:
+    J_y1 = []
+    J_y2 = []
+    for param in self.parameters():
+        J_y1_i = jacobian(lhs1, param, I_N)[0]
+        J_y2_i = jacobian(lhs2, param, I_N)[0]
+
+        J_y1.append(J_y1_i)
+        J_y2.append(J_y2_i)
+
+### Compute the NTK matrix
+K  = []
+for j_i, [j1,j2] in enumerate(zip(J_y1, J_y2)):
+    j1 = j1.view(N,-1)
+    j2 = j2.view(N,-1)
+    K_i = torch.mm(j1, j2.T)
+    K.append(K_i)
+
+    # move to RAM to offload VRAM
+    if offload:
+        J_y1[j_i] = j1.detach().cpu()
+        J_y2[j_i] = j2.detach().cpu()
     else:
-        def compute_vjp(v):
-            row = torch.autograd.grad(lhs, self.parameters(), grad_outputs=v, retain_graph=True)
-            return row
-        J_y = torch.vmap(compute_vjp, chunk_size=500)(I_N)
-        J_y = torch.hstack([col.detach().view(N,-1) for col in J_y])
+        J_y1[j_i] = j1.detach()
+        J_y2[j_i] = j2.detach()
 
-    return J_y
+K = torch.stack(K).sum(0)
+
+if offload:
+    K = K.cpu()
+
+return K, J_y1, J_y2
+
 ```
 
 ## 5. Results
